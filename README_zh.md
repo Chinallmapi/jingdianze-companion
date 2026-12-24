@@ -1,4 +1,6 @@
 <!-- Owner: app/main.cjs, core/companion.ts, console/index.ts. -->
+> **本仓库是 PJang 的 AGPL 衍生版「经典泽 Companion」**，基于 Coopanion v0.2.30。默认桌宠形象换成了用户提供的「经典泽 原画版」，默认角色名是「经典泽」；自动更新与匿名统计默认关闭。代码继续按 AGPL-3.0-or-later 发布，改动与待办见 [FORK.md](FORK.md)。下面保留了上游的完整功能文档，除上述差异外仍适用。
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">

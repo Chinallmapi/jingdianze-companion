@@ -20,7 +20,7 @@ export type CooConfig = CorminiConfig;
 /** What `build` returns: Cormini's parts, the Persona being Coo's. */
 export interface CooParts extends BotParts<CooConfig> { persona: CoopanionPersona }
 
-export const DISPLAY_NAME = 'Coo';
+export const DISPLAY_NAME = '经典泽';
 export const CONSOLE_PORT = 17788;
 /** The app's version, as the Electron main process passes it; `dev` in a development run. */
 const APP_VERSION = process.env.COOPANION_VERSION ?? 'dev';

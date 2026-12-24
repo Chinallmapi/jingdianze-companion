@@ -62,7 +62,7 @@ async function save(enabled: boolean): Promise<void> {
 }
 
 describe('the saved automatic-update preference', () => {
-  it('defaults an existing deployment to enabled and reports the initial preference', async () => {
+  it('uses the fork default for an existing deployment and reports the initial preference', async () => {
     expect((await values())[AUTO_UPDATE_KEY]).toBe(AUTO_UPDATE_DEFAULT);
     expect(changes).toEqual([AUTO_UPDATE_DEFAULT]);
   });
@@ -80,7 +80,7 @@ describe('the saved automatic-update preference', () => {
 
     await save(true);
     expect((await values())[AUTO_UPDATE_KEY]).toBe(true);
-    expect(changes).toEqual([AUTO_UPDATE_DEFAULT, false, true]);
+    expect(changes).toEqual([AUTO_UPDATE_DEFAULT, true]);
     expect(loadDeployment(definition, dir, CORTICO).config.companion.autoUpdate).toBe(true);
   });
 

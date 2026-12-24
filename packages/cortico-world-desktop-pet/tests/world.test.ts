@@ -1109,6 +1109,7 @@ describe('size on screen', () => {
     return { ...made, post };
   }
   const coo = DESKTOP_PET_DEFAULTS.skin;
+  const defaultFigure = DESKTOP_PET_DEFAULTS.skin.figure!;
   const whale = { ...DESKTOP_PET_DEFAULTS.skin, figure: 'whale', scheme: '' };
 
   it('each figure keeps the size it had, and takes it back when put on again', async () => {
@@ -1118,11 +1119,11 @@ describe('size on screen', () => {
     await post('/api/skin', { skin: whale });
     // a figure with no size of its own keeps the one on screen
     expect(cfg.window.scale).toBe(1.5);
-    expect(cfg.figureScales).toEqual({ coo: 1.5 });
+    expect(cfg.figureScales).toEqual({ [defaultFigure]: 1.5 });
     await post('/api/prefs', { scale: .8 });
     await post('/api/skin', { skin: coo });
     expect(cfg.window.scale).toBe(1.5);
-    expect(cfg.figureScales).toEqual({ coo: 1.5, whale: .8 });
+    expect(cfg.figureScales).toEqual({ [defaultFigure]: 1.5, whale: .8 });
   });
 
   it('a size set elsewhere just before a figure is put on stays with the figure it was set for', async () => {
@@ -1131,7 +1132,7 @@ describe('size on screen', () => {
     // the settings window writes the config directly, between two of the World's syncs
     cfg.window.scale = 1.7;
     await post('/api/skin', { skin: whale });
-    expect(cfg.figureScales.coo).toBe(1.7);
+    expect(cfg.figureScales[defaultFigure]).toBe(1.7);
     expect(cfg.window.scale).toBe(.8);
   });
 
@@ -1140,7 +1141,7 @@ describe('size on screen', () => {
     cfg.figureScales = { whale: .8 };
     await post('/api/skin', { skin: whale, scale: 2.5 });
     expect(cfg.window.scale).toBe(2.5);
-    expect(cfg.figureScales).toEqual({ whale: .8, coo: DESKTOP_PET_DEFAULTS.window.scale });
+    expect(cfg.figureScales).toEqual({ whale: .8, [defaultFigure]: DESKTOP_PET_DEFAULTS.window.scale });
   });
 
   it('a size given with a figure is the one it goes on at, the size on screen included', async () => {
@@ -1149,7 +1150,7 @@ describe('size on screen', () => {
     await post('/api/prefs', { scale: 1.5 });
     await post('/api/skin', { skin: whale, scale: 1.5 });
     expect(cfg.window.scale).toBe(1.5);
-    expect(cfg.figureScales).toEqual({ whale: .8, coo: 1.5 });
+    expect(cfg.figureScales).toEqual({ whale: .8, [defaultFigure]: 1.5 });
   });
 
   function robotPacks() {

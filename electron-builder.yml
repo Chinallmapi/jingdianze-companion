@@ -2,9 +2,9 @@
 # macOS disk image and zip, or a Linux AppImage and deb.
 # scripts/pack.ts runs electron-builder with build/app as the project directory, so relative paths here start
 # from build/app, and electron-builder takes the app's node_modules from build/app's npm install.
-appId: ai.pal.coopanion
-productName: Coopanion
-copyright: Copyright © 2026 Pal-AI-Lab
+appId: cn.pjang.jingdianze
+productName: Jingdianze Companion
+copyright: Copyright © 2026 PJang; upstream Copyright © 2026 Pal-AI-Lab
 electronVersion: 44.4.4
 # Electron locale codes for the languages in app/i18n/index.cjs.
 electronLanguages: [en-US, zh-CN, zh-TW, ja, ko, fr, de, es-419, pt-BR, it, ru]
@@ -33,7 +33,7 @@ win:
     - target: nsis
   icon: app/icons/icon.ico
   # the portable zip (COOPANION_CHANNEL=portable, scripts/pack.ts asks for the zip target); the installer is named under nsis
-  artifactName: Coopanion-${version}-win-${arch}-portable.${ext}
+  artifactName: Jingdianze-Companion-${version}-win-${arch}-portable.${ext}
 # Asks where to install. Every file the app writes stays under that directory (data in data\),
 # so the start-menu entry, which Windows keeps under AppData, is not created.
 nsis:
@@ -44,7 +44,7 @@ nsis:
   script: setup.nsi
   createDesktopShortcut: true
   createStartMenuShortcut: false
-  shortcutName: Coopanion
+  shortcutName: Jingdianze Companion
   # the installer's own pages follow the system language among these (NSIS has one Spanish, es_ES);
   # the app's language is the app's own setting
   installerLanguages: [en_US, zh_CN, zh_TW, ja_JP, ko_KR, fr_FR, de_DE, es_ES, pt_BR, it_IT, ru_RU]
@@ -53,7 +53,7 @@ nsis:
   runAfterFinish: true
   deleteAppDataOnUninstall: false
   # the x64 installer; scripts/pack.ts names the Windows on Arm one Coopanion-Setup-<version>-arm64.exe
-  artifactName: Coopanion-Setup-${version}.exe
+  artifactName: Jingdianze-Companion-Setup-${version}.exe
 # Without a Developer ID the app is signed ad hoc ("-"), which Apple silicon needs to launch it at all;
 # the first open goes through Privacy & Security → Open Anyway (see the README). With one, scripts/pack.ts
 # replaces identity and hardenedRuntime and names the entitlements. It lives in the
@@ -67,7 +67,7 @@ mac:
   category: public.app-category.lifestyle
   icon: app/icons/icon.png
   identity: "-"
-  artifactName: Coopanion-${version}-mac-${arch}.${ext}
+  artifactName: Jingdianze-Companion-${version}-mac-${arch}.${ext}
   hardenedRuntime: false
   gatekeeperAssess: false
   # The universal app of the Steam build has one app directory for both architectures (scripts/pack.ts). Its
@@ -95,7 +95,7 @@ linux:
   synopsis: An AI companion pet on your desktop
   maintainer: Pal-AI-Lab <phantivia@gmail.com>
   # ${arch} would read x86_64 for the AppImage and amd64 for the deb
-  artifactName: Coopanion-${version}-linux-x64.${ext}
+  artifactName: Jingdianze-Companion-${version}-linux-x64.${ext}
   desktop:
     entry:
       StartupWMClass: Coopanion

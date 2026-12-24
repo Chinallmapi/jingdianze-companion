@@ -496,7 +496,7 @@ export async function main(): Promise<void> {
     id: 'cormini',
     defaults: () => ({
       ...COO_BOT.defaults(),
-      companion: { telemetry: true, contextRing: false, autoUpdate: AUTO_UPDATE_DEFAULT },
+      companion: { telemetry: false, contextRing: false, autoUpdate: AUTO_UPDATE_DEFAULT },
     }),
     // the bot package's build, with Coopanion's settings after the Persona's own
     build: (loaded, worlds) => {

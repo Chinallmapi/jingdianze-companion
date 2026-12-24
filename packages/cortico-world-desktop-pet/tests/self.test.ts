@@ -45,7 +45,9 @@ describe('pet_set', () => {
   });
 
   it('dresses Coo through its skin\'s own fields', () => {
-    const { changes, errors } = planSettings({ scheme: 'fox-cat-none-none-none' }, cfg(), packs);
+    const withCoo = cfg();
+    withCoo.skin = { ...withCoo.skin, figure: 'coo', scheme: 'deepseek' };
+    const { changes, errors } = planSettings({ scheme: 'fox-cat-none-none-none' }, withCoo, packs);
     expect(errors).toEqual([]);
     expect(changes.map((c) => c.patch)).toEqual([{ skin: { palette: 'fox', head: 'cat', side: 'none', glasses: 'none', neck: 'none' } }]);
   });
