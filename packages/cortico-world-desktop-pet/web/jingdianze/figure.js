@@ -8,8 +8,8 @@ export async function createJingdianzeBody(base, { model, kit, loadImage, asset,
   const figure = {
     draw(petG, face, frame) {
       if (!img) { petG.innerHTML = '<image x="' + model.x + '" y="' + model.y + '" width="' + model.w + '" height="' + model.h + '" preserveAspectRatio="xMidYMid meet"/>'; img = petG.querySelector('image'); }
-      let art = frame.mode === 'drag' ? 'dragged' : (frame.mode === 'walk' || frame.mode === 'run') ? 'walk' : (frame.mode === 'sleep' || face === 'sleep') ? 'sleep' : still[frame.status ?? ''] ?? still[face] ?? '__idle';
-      if (frame.mode === 'idle' && !frame.status && face === 'neutral') art = '__idle';
+      let art = frame.mode === 'drag' ? 'dragged' : (frame.mode === 'walk' || frame.mode === 'run') ? 'walk' : (frame.mode === 'sleep' || frame.face === 'sleep') ? 'sleep' : still[frame.status ?? ''] ?? still[frame.face] ?? '__idle';
+      if (frame.mode === 'idle' && !frame.status && frame.face === 'neutral') art = '__idle';
       const url = art === '__idle' ? idle[Math.floor(frame.t * model.idleFps) % idle.length] : asset('art/' + art + '.png');
       if (url !== current) { img.setAttribute('href', url); current = url; }
     },

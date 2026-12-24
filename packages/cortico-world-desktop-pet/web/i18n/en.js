@@ -64,7 +64,7 @@ export default {
   'action.cuaOff': "Computer use: off · click to turn on",
   'action.dress': 'Dress up',
   'action.worlds': 'My Worlds',
-  'action.hide': 'Hide the pet (show Coo again from the tray icon)',
+  'action.hide': 'Hide the pet (show 经典泽 again from the tray icon)',
   'action.throughOn': 'Click-through: on · click to turn off',
   'action.throughOff': 'Click-through: off · click to turn on (turn it off from the tray menu, or hold the click-through pause key and click here)',
   'menu.cancel': 'Cancel',
@@ -158,7 +158,7 @@ export default {
   // the dressing page: uninstalling figure packs
   'remove.label': 'Uninstall {name}',
   'remove.title': 'Uninstall {name}?',
-  'remove.lead': "The pack's files are deleted; import it again to use it. A pet wearing this pack changes back to Coo.",
+  'remove.lead': "The pack's files are deleted; import it again to use it. A pet wearing this pack changes back to 经典泽.",
   'remove.go': 'Uninstall',
   'remove.failed': 'Could not uninstall',
   'remove.done': 'Uninstalled: {name}',

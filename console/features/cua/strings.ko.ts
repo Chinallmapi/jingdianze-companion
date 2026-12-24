@@ -2,9 +2,9 @@ import type { en } from './strings.ts';
 
 export const S: Partial<typeof en> = {
   title: '컴퓨터 사용',
-  enabled: 'Coo가 이 컴퓨터를 사용하도록 허용',
+  enabled: '经典泽가 이 컴퓨터를 사용하도록 허용',
   control: '마우스와 키보드 허용',
-  controlHint: '끄면 Coo는 화면을 보는 것만 할 수 있습니다.',
+  controlHint: '끄면 经典泽는 화면을 보는 것만 할 수 있습니다.',
   permission: '먼저 물어볼 때',
   levels: { 'ask-each-turn': '매 턴', 'ask-before-acting': '조작 전', 'ask-once': '한 번', 'never-ask': '묻지 않음' },
   levelHints: {
@@ -20,14 +20,14 @@ export const S: Partial<typeof en> = {
   saveFailed: (why: string) => `저장하지 못했습니다: ${why}`,
   enabledLabel: '컴퓨터 사용',
   controlLabel: '마우스와 키보드',
-  riskTitle: 'Coo가 이 컴퓨터를 조작하게 할까요?',
-  riskLead: '켜면 Coo가 화면을 보고 마우스와 키보드를 조작합니다. ',
+  riskTitle: '经典泽가 이 컴퓨터를 조작하게 할까요?',
+  riskLead: '켜면 经典泽가 화면을 보고 마우스와 키보드를 조작합니다. ',
   riskDanger: '매우 위험할 수 있습니다',
   riskAfter: '. 다음 내용을 이해했는지 확인해 주세요:',
-  risks: ['스크린샷(채팅 기록 같은 개인적인 내용이 담길 수 있음)이 사용 중인 모델 서비스로 전송됩니다', 'Coo가 엉뚱한 곳을 클릭하거나, 오타를 내거나, 다른 창에 들어갈 수 있습니다. 언제든 지켜보고 멈출 수 있도록 해 두세요.', '결제, 비밀번호처럼 민감한 정보나 현실의 행동, 되돌릴 수 없는 작업은 Coo에게 맡기지 마세요.'],
-  riskNote: '마우스나 키보드를 조작하면 Coo는 자동으로 멈춥니다. 이 기능은 언제든 끌 수 있습니다.',
+  risks: ['스크린샷(채팅 기록 같은 개인적인 내용이 담길 수 있음)이 사용 중인 모델 서비스로 전송됩니다', '经典泽가 엉뚱한 곳을 클릭하거나, 오타를 내거나, 다른 창에 들어갈 수 있습니다. 언제든 지켜보고 멈출 수 있도록 해 두세요.', '결제, 비밀번호처럼 민감한 정보나 현실의 행동, 되돌릴 수 없는 작업은 经典泽에게 맡기지 마세요.'],
+  riskNote: '마우스나 키보드를 조작하면 经典泽는 자동으로 멈춥니다. 이 기능은 언제든 끌 수 있습니다.',
   riskOk: '켜기',
   hoverRiskTitle: "컴퓨터 사용을 호버 버튼에 추가할까요?",
-  hoverRiskLead: "추가하면 Coo 옆의 이 버튼을 클릭해 다시 묻지 않고 컴퓨터 사용을 바로 켜고 끌 수 있습니다. 켜져 있는 동안 Coo는 화면을 보고 마우스와 키보드를 조작합니다.",
+  hoverRiskLead: "추가하면 经典泽 옆의 이 버튼을 클릭해 다시 묻지 않고 컴퓨터 사용을 바로 켜고 끌 수 있습니다. 켜져 있는 동안 经典泽는 화면을 보고 마우스와 키보드를 조작합니다.",
   hoverRiskOk: "버튼 추가",
 };
