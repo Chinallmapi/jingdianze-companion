@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { BUBBLE_SPEED_MAX, DESKTOP_PET_DEFAULTS } from '../src/config.ts';
-import { figurePacks } from '../src/packs.ts';
+import { figurePacks, scanPacks, LEGACY_UPSTREAM_PACKS } from '../src/packs.ts';
 import { estimateSeconds, parseActions as actionsIn, parseScript as scriptIn, vocabId, INLINE_TAG_MAX } from '../src/script.ts';
 
 // Coo's words, as the body on screen gives them
-const VOCAB = figurePacks([]).packs.find((p) => p.id === 'coo')!.manifest.vocab;
+const VOCAB = scanPacks(LEGACY_UPSTREAM_PACKS, []).packs.find((p) => p.id === 'coo')!.manifest.vocab;
 const parseScript = (s: string) => scriptIn(s, VOCAB);
 const parseActions = (list: unknown[]) => actionsIn(list, VOCAB);
 

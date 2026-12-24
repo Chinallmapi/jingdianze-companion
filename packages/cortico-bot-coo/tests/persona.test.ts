@@ -26,8 +26,8 @@ describe.skipIf(!gitInstalled())('Coo’s workspace history', () => {
     await run('edit_file', { path: 'notes/today.md', old_string: 'tea', new_string: 'coffee' });
     await run('edit_file', { path: 'notes/today.md', old_string: 'absent', new_string: 'x' });
     expect(git(dir, 'log', '--format=%an|%s').split('\n')).toEqual([
-      `${AUTHOR_COO.name}|Coo edited notes/today.md`,
-      `${AUTHOR_COO.name}|Coo wrote notes/today.md`,
+      `${AUTHOR_COO.name}|经典泽 edited notes/today.md`,
+      `${AUTHOR_COO.name}|经典泽 wrote notes/today.md`,
       expect.stringContaining('checkpoint0'),
     ]);
     expect(git(dir, 'status', '--porcelain')).toBe('');
@@ -39,8 +39,8 @@ describe.skipIf(!gitInstalled())('Coo’s workspace history', () => {
     await run('move_file', { from: 'log/2026-09.md', to: `${ARCHIVE_DIR}/log/2026-09.md` });
     await run('move_file', { from: `${ARCHIVE_DIR}/log/2026-09.md`, to: 'log/kept.md', offset: 1, limit: 1 });
     expect(git(dir, 'log', '--format=%s', '-2').split('\n')).toEqual([
-      `Coo moved ${ARCHIVE_DIR}/log/2026-09.md`,
-      'Coo moved log/2026-09.md',
+      `经典泽 moved ${ARCHIVE_DIR}/log/2026-09.md`,
+      '经典泽 moved log/2026-09.md',
     ]);
     expect(git(dir, 'status', '--porcelain')).toBe('');
   });

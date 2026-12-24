@@ -133,15 +133,15 @@ export const S: Partial<typeof en> = {
   footSoftPost: (max: string) => `; Phasenbudget ${max}.`,
 
   // onboarding.ts
-  obWho: 'Cortico',
-  obWelcome: 'Willkommen bei Cortico! Richten wir deinen ersten Cortico-Bot ein.',
+  obWho: 'Jingdianze Companion',
+  obWelcome: 'Willkommen bei Jingdianze Companion! Richten wir deinen ersten Jingdianze Companion-Bot ein.',
   obProvider: 'Konfiguriere zuerst einen Modellanbieter:',
   obProviderNone: 'Noch kein nutzbarer Modellanbieter',
   obProviderReady: 'Modellanbieter konfiguriert',
-  obWorlds: 'Aktiviere und konfiguriere als Nächstes die externen Umgebungen, die dein Bot erreicht (Cortico-Worlds). Nur mit dem Konsolen-Chat zu beginnen, ist auch in Ordnung.',
+  obWorlds: 'Aktiviere und konfiguriere als Nächstes die externen Umgebungen, die dein Bot erreicht (Jingdianze Companion-Worlds). Nur mit dem Konsolen-Chat zu beginnen, ist auch in Ordnung.',
   obWorldsState: (labels: readonly string[]) =>
     `Derzeit ${labels.length === 1 ? 'ist 1 externe Umgebung' : `sind ${labels.length} externe Umgebungen`} aktiviert: ${labels.join(', ')}`,
-  obPrompts: 'Zum Schluss bearbeitest du hier den System-Prompt: wer Coo ist, wie Coo sich verhält und spricht.',
+  obPrompts: 'Zum Schluss bearbeitest du hier den System-Prompt: wer 经典泽 ist, wie 经典泽 sich verhält und spricht.',
   obReady: 'Alles bereit!',
   obGoConfigure: 'Konfigurieren',
   obGoEdit: 'Bearbeiten',

@@ -24,6 +24,13 @@
 - 公开源码仓库：<https://github.com/Chinallmapi/jingdianze-companion>；`vendor/cortico` 是子模块，克隆时执行 `git submodule update --init`
 - 美术素材由用户提供。代码按 AGPL-3.0-or-later；这些素材是否随源码一并公开、以什么许可公开，发布前要由用户决定
 
+## 0.2.30-jdz.2 粉丝体验清理
+
+- 设置窗口字标改为纯文字 `Jingdianze`，不再显示上游 Coopanion 图形字标；机器人头像和服务商图标换成经典泽原画
+- 装扮页与桌宠页只保留内置经典泽；Coo、大肥鱼、哈基米的原画不再随安装包发布，也不在形象选择中出现
+- 首次引导只提供经典泽一个形象，默认人设改为经典泽的外形和口吻，去掉 Coo 的 C 形身体与「库…」口癖
+- 高级设置、系统提示词、桌面操作提示等剩余 11 种语言文案统一改为 Jingdianze Companion / 经典泽；所有界面内部 URL 指向本仓库
+
 ## 开发
 
 ```powershell

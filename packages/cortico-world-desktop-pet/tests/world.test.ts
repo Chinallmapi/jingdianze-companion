@@ -303,7 +303,7 @@ describe('with a pet page', () => {
     expect(sent.move).toEqual({ to: 'shelf', run: true, params: { height: .5 } });
     page.send({ t: 'interrupted', walkId: sent.id, x: .3, by: 'no-shelf' });
     expect(await going).toEqual({ text: '没到「书架顶」(no-shelf),现在在屏幕横向 30% 处。' });
-    const receipt = (await tool(world, 'pet_set').handler({ figure: 'coo' }, ctx) as { text: string }).text;
+    const receipt = (await tool(world, 'pet_set').handler({ figure: 'jingdianze' }, ctx) as { text: string }).text;
     expect(receipt).toContain('能去的地方变了。这些去不了了:shelf(书架顶)。');
   });
 
@@ -573,10 +573,10 @@ describe('with a pet page', () => {
     const win = await windowPage(world);
     cleanup.push(() => win.close());
     await expect.poll(() => lamp().state).toBe('online');
-    win.send({ t: 'figure', id: 'coo', ok: false, reason: 'webgl unavailable' });
+    win.send({ t: 'figure', id: 'jingdianze', ok: false, reason: 'webgl unavailable' });
     await expect.poll(() => lamp().state).toBe('error');
     expect(lamp().hint).toBe(c.noBody('webgl unavailable'));
-    win.send({ t: 'figure', id: 'coo', ok: true });
+    win.send({ t: 'figure', id: 'jingdianze', ok: true });
     await expect.poll(() => lamp().state).toBe('online');
   });
 

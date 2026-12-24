@@ -21,7 +21,7 @@ const en: CoreText = {
   /** What the pet's bubble says after several model requests in a row failed. */
   failure: {
     text: (n: number, status: number, reason: string, advice: string) => `My last ${n} requests to the model failed. Error${status ? ` ${status}` : ''}: ${reason}.${advice && ` ${advice}`}`,
-    reasoningReplay: (n: number) => `My last ${n} requests to the model failed: this service requires the thinking to be sent back before every tool call, and Jingdianze Companion has that turned off for it. Please report this to the developers: https://github.com/Pal-AI-Lab/Jingdianze Companion/issues`,
+    reasoningReplay: (n: number) => `My last ${n} requests to the model failed: this service requires the thinking to be sent back before every tool call, and Jingdianze Companion has that turned off for it. Please report this to the developers: https://github.com/Chinallmapi/jingdianze-companion/issues`,
     advice: {
       key: 'Check the API Key on the Start page in settings, where you can test the connection.',
       model: 'Check the model name on the Start page in settings, where you can test the connection.',
@@ -64,22 +64,22 @@ const en: CoreText = {
   guide: {
     /** Answers to "Where did you hear about me?" and the ids the statistics report (docs/TELEMETRY.md); the last one skips. */
     sources: [['Steam', 'steam'], ['YouTube', 'youtube'], ['Reddit', 'reddit'], ['X', 'x'], ['Instagram', 'instagram'], ['TikTok', 'tiktok'], ['GitHub', 'github'], ['A friend', 'friend'], ['Somewhere else', 'other'], ['I\'d rather not say', 'skip']],
-    hello: 'Hi! I\'m 经典泽, and I live along the bottom of your screen now. 经典泽...',
+    hello: 'Hi! I\'m 经典泽, and I live along the bottom of your screen now.',
     helloReply: 'Hi, 经典泽!',
     askName: 'What should I call you?',
     nameSend: 'Call me that',
     gotName: (name: string) => `${name}, got it!`,
     askSource: 'Where did you hear about me?',
-    sourceThanks: 'Oh, I see. 经典泽...',
+    sourceThanks: 'Oh, I see.',
     askPersona: 'What do you think I should be...',
     /** The persona cards: the words on each, and what 经典泽 says when it is picked. */
     personas: {
-      coo: { label: 'Small and curious', line: "What's that? Let me take a peek. 经典泽..." },
-      grail: { label: 'Clingy and greedy', line: 'What are you eating? Share a bite with me. 经典泽...' },
-      forge: { label: 'Reliable and capable', line: "What needs doing? Leave it to me, it won't take long. 经典泽." },
-      heart: { label: 'Lively and always there', line: "I'm here! I'll keep you company all day. 经典泽!" },
-      winter: { label: 'Quiet and wordless', line: '...Mm. 经典泽.' },
-      whale: { label: 'DeepSeek Chan', line: "Welcome back! What's that? Let me see. 经典泽..." },
+      coo: { label: 'Small and curious', line: "What's that? Let me take a peek." },
+      grail: { label: 'Clingy and greedy', line: 'What are you eating? Share a bite with me.' },
+      forge: { label: 'Reliable and capable', line: "What needs doing? Leave it to me, it won't take long." },
+      heart: { label: 'Lively and always there', line: "I'm here! I'll keep you company all day!" },
+      winter: { label: 'Quiet and wordless', line: '...Mm.' },
+      whale: { label: 'DeepSeek Chan', line: "Welcome back! What's that? Let me see." },
     },
     /** The line beside the confirm button; `dress` is the dressing page's name in the settings window, drawn after its icon. */
     dressHint: { text: 'Change the colours in Dress up', dress: 'Dress up' },
@@ -88,7 +88,7 @@ const en: CoreText = {
     roam: {
       off: { label: 'Stay put', level: 'Low', line: 'Then I\'ll stand still and move when you call me.' },
       calm: { label: 'Now and then', level: 'Medium', line: 'I\'ll take a stroll now and then and stay put most of the time.' },
-      free: { label: 'Often', level: 'High', line: 'I can run all over the place. 经典泽...!' },
+      free: { label: 'Often', level: 'High', line: 'I can run all over the place!' },
     },
     roamOk: 'Like that',
     roamDone: 'OK, that\'s how I\'ll be.',
@@ -110,19 +110,19 @@ const en: CoreText = {
     keyLink: (name: string) => `No key yet? Get one from ${name}`,
     keyLater: 'Later',
     connecting: 'Connecting…',
-    keyOk: (name: string, model: string) => `Connected to ${name}${model ? ` (${model})` : ''}! Now I can talk. 经典泽...`,
+    keyOk: (name: string, model: string) => `Connected to ${name}${model ? ` (${model})` : ''}! Now I can talk.`,
     keyFail: (why: string) => `That didn't connect: ${why}. Is the key complete, and is there credit left on the account? Try pasting it again.`,
     chatgptAsk: "Press the button below and sign in to your ChatGPT account in the browser. What I say counts toward your ChatGPT plan's usage, so keep an eye on your quota.",
     chatgptGo: 'Continue with ChatGPT',
     chatgptWaiting: "Finish signing in in the browser. I'll wait here.",
     chatgptFail: (why: string) => `The sign-in didn't work: ${why}. Try again?`,
-    keyAlready: (connection: string) => `A model is connected already (${connection}). Easy. 经典泽...`,
+    keyAlready: (connection: string) => `A model is connected already (${connection}). Easy.`,
     keySkipped: 'That\'s fine; I\'ll talk once you\'ve added it. I\'ll ask you again later.',
 
     askModel: (name: string, mb: number) => `To understand what you say, I need to download a speech recognition model (${name}, about ${mb} MB). Download it now?`,
     download: 'Download',
     notNow: 'Not now',
-    downloading: 'Downloading the speech model. 经典泽...',
+    downloading: 'Downloading the speech model.',
     downloaded: 'Done! Now I can understand what you say.',
     downloadFail: (why: string) => `The download failed: ${why}. You can try again on the Voice input page in settings.`,
     modelLater: 'OK. One click on the Voice input page in settings downloads it later.',

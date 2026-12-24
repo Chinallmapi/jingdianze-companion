@@ -54,7 +54,7 @@ import { estimateSeconds, parseActions, parseScript, vocabChange, vocabTable, ty
 import { AppNotices, type GuideRecord, type PetAppAssembly } from './notice.ts';
 import { ActivityGroup, ChatSockets, SELF_TYPE, chatHistory, chatItem, chatRefs, type ChatFigure } from './chat.ts';
 import { ASK_OPTION_MAX, petToolDecls } from './tools.ts';
-import { COO, figurePacks, lookOf, modelName, nameIn, packFor, type FigurePack, type MoveTarget, type PackProblem, type PackScan } from './packs.ts';
+import { COO, DEFAULT_FIGURE, figurePacks, lookOf, modelName, nameIn, packFor, type FigurePack, type MoveTarget, type PackProblem, type PackScan } from './packs.ts';
 import { moveChange, moveTable, readMove } from './moves.ts';
 import { Cua } from './cua/cua.ts';
 import { CUA_OFF_TOOL_DECLS } from './cua/tools.ts';
@@ -532,7 +532,7 @@ export class DesktopPetWorld implements World {
 
   constructor(private readonly opts: DesktopPetWorldOptions) {
     this.cfg = opts.cfg;
-    this.sized = { figure: this.cfg.skin.figure ?? COO, scale: this.cfg.window.scale };
+    this.sized = { figure: this.cfg.skin.figure ?? DEFAULT_FIGURE, scale: this.cfg.window.scale };
     this.cua = new Cua({
       cfg: () => this.cfg.cua,
       botName: opts.botName,
@@ -626,8 +626,8 @@ export class DesktopPetWorld implements World {
 
   /** The pack of the figure the skin asks for (Coo for one that is not installed); null only when even Coo's would not load. */
   private currentPack(): FigurePack | null {
-    const figure = this.cfg.skin.figure ?? COO;
-    return packFor(this.packs(), figure === this.figureFailed ? COO : figure);
+    const figure = this.cfg.skin.figure ?? DEFAULT_FIGURE;
+    return packFor(this.packs(), figure === this.figureFailed ? DEFAULT_FIGURE : figure);
   }
   /** The words the body on screen does: its pack's vocabulary, less the words its body said it does not know. */
   private vocab(): VocabWord[] {
@@ -710,19 +710,19 @@ export class DesktopPetWorld implements World {
    * a newly loaded body says it does not know among them (`words`, the kit's bodies send it).
    */
   private onFigure(msg: PageMessage): void {
-    const id = typeof msg.id === 'string' ? msg.id : COO;
+    const id = typeof msg.id === 'string' ? msg.id : DEFAULT_FIGURE;
     const before = this.figureShown;
     const packs = this.packs();
     const pack = packs.find((p) => p.id === id) ?? null;
     if (msg.ok !== true) {
-      this.figureShown = COO;
+    this.figureShown = DEFAULT_FIGURE;
       this.figureFailed = id;
       const reason = typeof msg.reason === 'string' ? msg.reason.slice(0, 200) : this.t.reasonUnknown;
       this.runFailures.set(id, reason);
       this.log?.warn(`形象包 ${id} 没能显示:${reason}`);
-      if (id === COO) this.bodyMissing = reason;
+    if (id === DEFAULT_FIGURE) this.bodyMissing = reason;
       // the page shows Coo instead, whose words then hold too
-      const coo = packs.find((p) => p.id === COO) ?? null;
+    const coo = packs.find((p) => p.id === DEFAULT_FIGURE) ?? null;
       const note = this.vocabNote();
       const name = modelName(pack?.manifest.name, id, this.language);
       void this.push('desktop-pet.figure', 'desktop-pet.figure', this.t.figureFailed(name, reason, this.bodyText(coo), note), 'flush',
@@ -740,7 +740,7 @@ export class DesktopPetWorld implements World {
     this.runFailures.delete(id);
     if (id === this.cfg.skin.figure) this.figureFailed = null;
     this.bodyMissing = null;
-    const shown = id === COO ? COO : `${id}:${typeof msg.scheme === 'string' ? msg.scheme : ''}`;
+    const shown = id === DEFAULT_FIGURE ? DEFAULT_FIGURE : `${id}:${typeof msg.scheme === 'string' ? msg.scheme : ''}`;
     this.figureShown = shown;
     let look: string | null = null;
     // what the chat page says of a switch the person made: another figure, or another dress of the same one
@@ -1234,7 +1234,7 @@ export class DesktopPetWorld implements World {
    * `given` with it (a saved look's, or `pet_set`'s, the size on screen included).
    */
   private followFigure(given = false): void {
-    const figure = this.cfg.skin.figure ?? COO, scale = this.cfg.window.scale;
+    const figure = this.cfg.skin.figure ?? DEFAULT_FIGURE, scale = this.cfg.window.scale;
     const was = this.sized;
     if (figure === was.figure) { was.scale = scale; return; }
     const own = !given && scale === was.scale ? scaleOf(this.cfg.figureScales[figure]) : null;
@@ -2476,7 +2476,7 @@ export class DesktopPetWorld implements World {
       for (const c of list) this.opts.persist(c.patch);
       this.followFigure(given);
       const skin = this.cfg.skin;
-      if (list.some((c) => c.key === 'figure' || c.key === 'scheme')) this.botLook = (skin.figure ?? COO) === COO ? COO : `${skin.figure}:${skin.scheme ?? ''}`;
+    if (list.some((c) => c.key === 'figure' || c.key === 'scheme')) this.botLook = (skin.figure ?? DEFAULT_FIGURE) === COO ? COO : `${skin.figure}:${skin.scheme ?? ''}`;
       this.syncPrefs();
       // the settings as they are now are the bot's own doing: nothing to tell it
       this.notices?.acceptCurrent();

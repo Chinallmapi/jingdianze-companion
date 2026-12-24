@@ -148,6 +148,8 @@ const skip = (base: string) => (src: string) => {
   const rel = relative(base, src).split(sep);
   // the top-level extensions/ of the staged Cortico is a junction to the developer's own data
   if (rel[0] === 'extensions') return false;
+  // the fork ships only its own 经典泽 figure pack; upstream mascot art stays as test sources
+  if (rel[0] === 'web' && ['coo', 'whale', 'kitten'].includes(rel[1])) return false;
   // the Steam build's whale comes from the Workshop, and Gemini Chan is left out of it as the whale is
   if (STEAM && (rel[1] === 'whale' || rel[1] === 'kitten') && (rel[0] === 'web' || rel[0] === 'examples')) return false;
   return !rel.some((p) => ['node_modules', '.git', 'tests', 'scratch'].includes(p));
@@ -215,7 +217,7 @@ const target = MAC ? '--mac' : process.platform === 'linux' ? '--linux' : '--win
  * names in electron-builder.yml, which the installed x64 copies update from.
  */
 const WIN_ARM64 = process.platform === 'win32' && ARCH === 'arm64'
-  ? [`-c.nsis.artifactName=Coopanion-Setup-${rootPkg.version}-arm64.exe`, '-c.publish.channel=latest-arm64'] : [];
+  ? [`-c.nsis.artifactName=Jingdianze-Companion-Setup-${rootPkg.version}-arm64.exe`, '-c.publish.channel=latest-arm64'] : [];
 /**
  * 7za compresses Arm64 executables through its ARM64 filter, which the installer's unpacker (nsis7z.dll) does not
  * know: it leaves those files out, and the install directory has no Coopanion.exe and no DLL. BCJ is a filter it

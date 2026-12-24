@@ -309,15 +309,15 @@ void useLanguage().then(() => { document.title = t('pet.title'); host?.setLangua
  * then shows Coo instead. A body just loaded also says which words of its vocabulary it knows (`words`,
  * null when it does not say).
  */
-let skin = normalizeSkin(null), wanted = null;
+let skin = { ...normalizeSkin(null), figure: 'jingdianze', scheme: '' }, wanted = null;
 function reportFigure(id, ok, reason, scheme, known) {
   send({ t: 'figure', id, ok, ...(scheme ? { scheme } : {}), ...(reason ? { reason } : {}), ...(known !== undefined ? { words: known } : {}) });
 }
 function bodyFailed(id, err) {
   console.error(err);
   reportFigure(id, false, String(err?.message ?? err));
-  // Coo stands in; when Coo itself will not run there is nothing left to show
-  if (id !== 'coo' && wanted === id) showFigure({ ...skin, figure: 'coo' }).catch((e) => console.error(e));
+  // 经典泽 stands in; when 经典泽 itself will not run there is nothing left to show
+  if (id !== 'jingdianze' && wanted === id) showFigure({ ...skin, figure: 'jingdianze', scheme: '' }).catch((e) => console.error(e));
 }
 /** Where the first body stands: the spot the World remembered (`restorePosition`), facing the middle of the screen; `firstY` for a body off the floor. */
 let firstX = null, firstY = null;
@@ -337,7 +337,7 @@ async function showFigure(s) {
     const look = JSON.stringify(s);
     if (shownLook && look !== shownLook) { restyle(body, stage); smoothFor(RESTYLE_MS); }
     shownLook = look;
-    if (s.figure !== 'coo') await body.setScheme(s.scheme, { fade: .45 });
+    if (s.figure !== 'coo' && s.scheme) await body.setScheme(s.scheme, { fade: .45 });
     // a look picked while this one was loading is the one on screen, and reports itself
     if (shownLook !== look) return;
     lightFor(s);
@@ -1482,7 +1482,7 @@ function openInput() {
     if (!files.length) return;
     e.preventDefault();
     if (it.images.length + it.pending + files.length > BOX_IMAGES) { say(t('bubble.tooManyImages', { max: BOX_IMAGES })); return; }
-    say(prefs.bot?.imagesSeen === false ? t('bubble.imagesUnseen', { bot: prefs.bot.name || 'Coo' }) : '');
+    say(prefs.bot?.imagesSeen === false ? t('bubble.imagesUnseen', { bot: prefs.bot.name || '经典泽' }) : '');
     for (const file of files) {
       // the order is the paste's, though a big picture takes longer to fit
       const order = ++it.pasted;

@@ -1,5 +1,5 @@
 /**
- * What the embedding app has to tell Coo, as internal events of the desktop-pet World, and the alarms Coo
+ * What the embedding app has to tell 经典泽, as internal events of the desktop-pet World, and the alarms 经典泽
  * sets for itself. The World runs one `AppNotices` when the app lends it `DesktopPetAssembly.app`; without
  * that it has neither these events, the alarm tools nor the `alarms` panel.
  *
@@ -13,18 +13,18 @@
  * - Once, to an install from before the right-click menu showed the hover buttons alone, while its hover buttons
  *   are still the default ones: that the menu changed, where the actions it no longer lists are, and where
  *   hover buttons are picked. A new install is never told.
- * - When the person changes a setting Coo shows or works by (what it calls them, Coo's dress, size,
+ * - When the person changes a setting 经典泽 shows or works by (what it calls them, 经典泽's dress, size,
  *   colours, walking, sounds, which touches wake it, what it may change itself, voice input, computer
  *   use), what changed, from what to what. A switch of
  *   figure or of a figure pack's pick is told by `desktop-pet.figure` (world.ts), which knows the body.
  *   Both write paths (the settings window's forms and a World's own `persist`) change the live
- *   config object, which is read every second; changes in a row reach Coo as one event, after the
+ *   config object, which is read every second; changes in a row reach 经典泽 as one event, after the
  *   bus's debounce. Changes the introduction makes are not told: the introduction's record tells them.
- * - When the introduction ends, walked through or closed, its record: Coo's lines and the
- *   person's answers, with what is Coo's to settle with the person after it.
+ * - When the introduction ends, walked through or closed, its record: 经典泽's lines and the
+ *   person's answers, with what is 经典泽's to settle with the person after it.
  *
- * - Wake-ups Coo sets for itself (`alarms.ts`): its tools, the event when one is due, and the `alarms`
- *   panel (`webui/alarms.ts`), which lists them and cancels one; a cancel there is told to Coo.
+ * - Wake-ups 经典泽 sets for itself (`alarms.ts`): its tools, the event when one is due, and the `alarms`
+ *   panel (`webui/alarms.ts`), which lists them and cancels one; a cancel there is told to 经典泽.
  *
  * Every event is in the World's model-text language, read when it is rendered.
  *
@@ -63,8 +63,8 @@ const LOOK_EVERY_MS = 1000;
 /** Where the release notes stop being about the app: the download list that ends each file, by the file's language. */
 const NOTES_END: Record<ModelLanguage, RegExp> = { zh: /^## 下载/m, en: /^## Download/m };
 /** Where a letter is read on GitHub: the file at its version's tag. */
-const LETTER_URL = (version: string, file: string) => `https://github.com/Pal-AI-Lab/Coopanion/blob/v${version}/docs/releases/${file}`;
-/** Coo's manifest, for the names of its palettes and accessories. */
+const LETTER_URL = (version: string, file: string) => `https://github.com/Chinallmapi/jingdianze-companion/blob/v${version}/docs/releases/${file}`;
+/** 经典泽's manifest, for the names of its palettes and accessories. */
 const COO_MANIFEST = fileURLToPath(new URL('../web/coo/figure.json', import.meta.url));
 
 /** What an embedding app lends the World for `AppNotices`. */
@@ -92,7 +92,7 @@ export interface NoticeOptions {
   timezone: string;
   /** The model-text language, read at each use. */
   language: () => ModelLanguage;
-  /** The pet page is connected, so Coo can answer in its bubble. */
+  /** The pet page is connected, so 经典泽 can answer in its bubble. */
   petConnected: () => boolean;
 }
 
@@ -104,7 +104,7 @@ export interface GuideRecord {
   name: string | null;
   /** The last numbered step reached. */
   step: number;
-  /** Coo's lines and the person's answers, in order, as they were shown. */
+  /** 经典泽's lines and the person's answers, in order, as they were shown. */
   transcript: string[];
 }
 
@@ -165,12 +165,12 @@ export function releaseLetter(dir: string, from: string | null, to: string, lang
 }
 
 interface Labels {
-  /** id → Chinese name of Coo's palettes and its accessories (all slots). */
+  /** id → Chinese name of 经典泽's palettes and its accessories (all slots). */
   palettes: Record<string, string>;
   accessories: Record<string, string>;
 }
 
-/** Names as the dressing page shows them in Chinese, from Coo's manifest; ids stand in for any that fail to load. */
+/** Names as the dressing page shows them in Chinese, from 经典泽's manifest; ids stand in for any that fail to load. */
 function loadLabels(): Labels {
   const labels: Labels = { palettes: {}, accessories: {} };
   try {
@@ -229,7 +229,7 @@ const listed = (table: Record<string, string>, none: string, join: string) => (v
   const ids = Array.isArray(v) ? v.map(String) : [];
   return ids.length ? ids.map((id) => table[id] ?? id).join(join) : none;
 };
-/** The items `selfAdjustCustom` lets Coo change at once, by the names `pet_set` takes them under, or `none`. */
+/** The items `selfAdjustCustom` lets 经典泽 change at once, by the names `pet_set` takes them under, or `none`. */
 const directItems = (none: string, join: string) => (v: unknown) => {
   const map = v && typeof v === 'object' ? v as Record<string, unknown> : {};
   const on = SELF_KEYS.filter((k) => map[k] === true);
@@ -240,12 +240,12 @@ const label = (pick: (l: Labels) => Record<string, string>) => (v: unknown, l: L
 const zh = {
   settings: {
     user: { name: '你对对方的称呼' },
-    palette: { name: 'Coo 的配色', say: label((l) => l.palettes) },
-    head: { name: 'Coo 的头饰', say: label((l) => l.accessories) },
-    side: { name: 'Coo 的耳饰', say: label((l) => l.accessories) },
-    glasses: { name: 'Coo 的眼镜', say: label((l) => l.accessories) },
-    neck: { name: 'Coo 的颈饰', say: label((l) => l.accessories) },
-    colors: { name: 'Coo 配件的颜色', changedOnly: true },
+    palette: { name: '经典泽 的配色', say: label((l) => l.palettes) },
+    head: { name: '经典泽 的头饰', say: label((l) => l.accessories) },
+    side: { name: '经典泽 的耳饰', say: label((l) => l.accessories) },
+    glasses: { name: '经典泽 的眼镜', say: label((l) => l.accessories) },
+    neck: { name: '经典泽 的颈饰', say: label((l) => l.accessories) },
+    colors: { name: '经典泽 配件的颜色', changedOnly: true },
     scale: { name: '你在屏幕上的大小', say: (v) => `${v} 倍` },
     theme: { name: '黑白模式', say: named({ dark: '夜间(浅色身体)', light: '白天(深色身体)' }) },
     roam: { name: '你平时走动多少', say: named({ free: '常走动', calm: '多待着', off: '不乱动' }) },
@@ -275,8 +275,8 @@ const zh = {
   settingLine: (name: string, from: string, to: string) => `- ${name}:${from} → ${to}`,
   changed: '[设置变化] 对方刚改了这些设置,已经生效:',
 
-  updatedFrom: (from: string, to: string) => `[应用更新] Coopanion 刚从 ${from} 更新到 ${to}。`,
-  updatedTo: (to: string) => `[应用更新] Coopanion 刚更新到 ${to}。`,
+  updatedFrom: (from: string, to: string) => `[应用更新] Jingdianze Companion 刚从 ${from} 更新到 ${to}。`,
+  updatedTo: (to: string) => `[应用更新] Jingdianze Companion 刚更新到 ${to}。`,
   noNotes: '这个版本没有附带更新说明。',
   notesIntro: (several: boolean) => `下面是${several ? '这之间各版本' : '这个版本'}的更新说明,原文是写给对方看的:`,
   notesOutro: '\n挑对方用得上的新功能和修复,用你自己的话告诉对方,不用照念,也不用一次说完。',
@@ -299,7 +299,7 @@ const zh = {
   someone: '对方',
   guideFinished: (name: string) => `[启动引导] ${name}刚在你的气泡里走完了启动引导:定了你怎么称呼对方(「${name}」)、你平时活泼到什么程度、互动时你什么时候回应、用哪家模型服务,也看过了怎么语音输入、按钮和菜单在哪。`,
   guideClosed: (name: string, step: number) => `[启动引导] ${name}在第 ${step} 步关掉了启动引导,后面的步骤没有走。`,
-  guideRecord: '下面是引导里的对话。引导按程序写好的台词走,「Coo:」那几行是程序替你说的:',
+  guideRecord: '下面是引导里的对话。引导按程序写好的台词走,「经典泽:」那几行是程序替你说的:',
   guideAfter: (name: string) => [
     `接下来可以和${name}商量你们之间的设定:你的性格和说话方式、你怎么称呼对方、对方想怎么叫你、希望你平时做什么不做什么。`,
     '- 你的人设是工作区里的 CONSTITUTION.md,每次开新 session 都放进你的系统前缀。商量出结果后你可以自己改它,下一次 session 生效。',
@@ -314,12 +314,12 @@ const en: typeof zh = {
   settings: {
     user: { name: 'what you call the person' },
     // English says the ids, which pet_set takes
-    palette: { name: 'Coo\'s colours' },
-    head: { name: 'Coo\'s headwear' },
-    side: { name: 'Coo\'s ear accessory' },
-    glasses: { name: 'Coo\'s glasses' },
-    neck: { name: 'Coo\'s neckwear' },
-    colors: { name: 'the colours of Coo\'s accessories', changedOnly: true },
+    palette: { name: 'Jingdianze\'s colours' },
+    head: { name: 'Jingdianze\'s headwear' },
+    side: { name: 'Jingdianze\'s ear accessory' },
+    glasses: { name: 'Jingdianze\'s glasses' },
+    neck: { name: 'Jingdianze\'s neckwear' },
+    colors: { name: 'the colours of Jingdianze\'s accessories', changedOnly: true },
     scale: { name: 'your size on screen', say: (v) => `${v}×` },
     theme: { name: 'night or day look', say: named({ dark: 'night (light body)', light: 'day (dark body)' }) },
     roam: { name: 'how much you walk about', say: named({ free: 'free (walks often)', calm: 'calm (mostly stays put)', off: 'off (does not wander)' }) },
@@ -349,8 +349,8 @@ const en: typeof zh = {
   settingLine: (name, from, to) => `- ${name}: ${from} → ${to}`,
   changed: '[settings changed] The person just changed these settings, now in effect:',
 
-  updatedFrom: (from, to) => `[app update] Coopanion was just updated from ${from} to ${to}.`,
-  updatedTo: (to) => `[app update] Coopanion was just updated to ${to}.`,
+  updatedFrom: (from, to) => `[app update] Jingdianze Companion was just updated from ${from} to ${to}.`,
+  updatedTo: (to) => `[app update] Jingdianze Companion was just updated to ${to}.`,
   noNotes: ' This version came without release notes.',
   notesIntro: (several) => ` Below are the release notes of ${several ? 'each version in between' : 'this version'}, written for the person to read:`,
   notesOutro: '\nPick the new features and fixes the person can use and tell them in your own words; no need to read them out or to say it all at once.',
@@ -373,7 +373,7 @@ const en: typeof zh = {
   someone: 'the person',
   guideFinished: (name) => `[introduction] ${name} just walked through the introduction in your bubble: settled what you call them ("${name}"), how lively you are day to day, when you respond to touches, and which model service to use, and saw how voice input works and where the buttons and the menu are.`,
   guideClosed: (name, step) => `[introduction] ${name} closed the introduction at step ${step}; the steps after it were not walked through.`,
-  guideRecord: 'Below is the conversation from the introduction. It follows lines the app wrote; the "Coo:" lines were said by the app on your behalf:',
+  guideRecord: 'Below is the conversation from the introduction. It follows lines the app wrote; the "Jingdianze:" lines were said by the app on your behalf:',
   guideAfter: (name) => [
     `Next you can work out with ${name} how things are between you: your personality and way of talking, what you call them, what they want to call you, what they would like you to do or not do day to day.`,
     '- Your persona is CONSTITUTION.md in your workspace, which goes into your system prefix at the start of every new session. Once you have agreed on something you can edit it yourself; it takes effect from the next session.',
@@ -447,15 +447,15 @@ export class AppNotices {
   private timer: ReturnType<typeof setInterval> | null = null;
   private host: WorldHost | null = null;
   private labels: Labels = { palettes: {}, accessories: {} };
-  /** The settings as Coo last heard them, and as the last look saw them. */
+  /** The settings as 经典泽 last heard them, and as the last look saw them. */
   private told: Look = {};
   private seen: Look = {};
   private wasGuiding = false;
-  /** The version Coo is to hear about, until the pet page connects. */
+  /** The version 经典泽 is to hear about, until the pet page connects. */
   private update: { from: string | null; to: string } | null = null;
   /** The state file as read and as last written; `version` is null before the first one is told. */
   private state: { version: string | null; menuTold: boolean } = { version: null, menuTold: false };
-  /** Coo is to hear that the right-click menu changed, until the pet page connects. */
+  /** 经典泽 is to hear that the right-click menu changed, until the pet page connects. */
   private menuNews = false;
 
   private readonly alarms: Alarms;
@@ -530,12 +530,12 @@ export class AppNotices {
     return null;
   }
 
-  /** The settings as they are now are Coo's own doing (`pet_set`): nothing to tell it. */
+  /** The settings as they are now are 经典泽's own doing (`pet_set`): nothing to tell it. */
   acceptCurrent(): void {
     this.told = this.seen = look(this.a.read);
   }
 
-  /** Hands Coo the introduction's record, delivered at once (held, like everything, while there is no key). */
+  /** Hands 经典泽 the introduction's record, delivered at once (held, like everything, while there is no key). */
   guideEnded(end: GuideRecord): void {
     this.host?.pushDeferred({ type: NOTICE_EVENTS.guide, origin: 'internal', render: () => guideText(end, this.language) }, { trigger: 'flush' });
   }

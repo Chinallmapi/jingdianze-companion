@@ -15,7 +15,7 @@ const es419: Translation<CoreText> = {
 
   failure: {
     text: (n: number, status: number, reason: string, advice: string) => `Mis últimas ${n} solicitudes al modelo fallaron. Error${status ? ` ${status}` : ''}: ${reason}.${advice && ` ${advice}`}`,
-    reasoningReplay: (n: number) => `Mis últimas ${n} solicitudes al modelo fallaron: este servicio exige que el razonamiento se reenvíe antes de cada llamada a una herramienta, y Jingdianze Companion lo tiene desactivado para él. Por favor, repórtalo a los desarrolladores: https://github.com/Pal-AI-Lab/Jingdianze Companion/issues`,
+    reasoningReplay: (n: number) => `Mis últimas ${n} solicitudes al modelo fallaron: este servicio exige que el razonamiento se reenvíe antes de cada llamada a una herramienta, y Jingdianze Companion lo tiene desactivado para él. Por favor, repórtalo a los desarrolladores: https://github.com/Chinallmapi/jingdianze-companion/issues`,
     advice: {
       key: 'Revisa la API Key en la página Inicio de la configuración, donde puedes probar la conexión.',
       model: 'Revisa el nombre del modelo en la página Inicio de la configuración, donde puedes probar la conexión.',

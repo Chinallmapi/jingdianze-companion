@@ -15,7 +15,7 @@ const de: Translation<CoreText> = {
 
   failure: {
     text: (n: number, status: number, reason: string, advice: string) => `Meine letzten ${n} Anfragen an das Modell sind fehlgeschlagen. Fehler${status ? ` ${status}` : ''}: ${reason}.${advice && ` ${advice}`}`,
-    reasoningReplay: (n: number) => `Meine letzten ${n} Anfragen an das Modell sind fehlgeschlagen: Dieser Dienst verlangt, dass das Nachdenken vor jedem Werkzeugaufruf zurückgeschickt wird, und Jingdianze Companion hat das für ihn ausgeschaltet. Bitte melde das den Entwicklern: https://github.com/Pal-AI-Lab/Jingdianze Companion/issues`,
+    reasoningReplay: (n: number) => `Meine letzten ${n} Anfragen an das Modell sind fehlgeschlagen: Dieser Dienst verlangt, dass das Nachdenken vor jedem Werkzeugaufruf zurückgeschickt wird, und Jingdianze Companion hat das für ihn ausgeschaltet. Bitte melde das den Entwicklern: https://github.com/Chinallmapi/jingdianze-companion/issues`,
     advice: {
       key: 'Prüf den API Key auf der Seite Start in den Einstellungen; dort kannst du die Verbindung testen.',
       model: 'Prüf den Modellnamen auf der Seite Start in den Einstellungen; dort kannst du die Verbindung testen.',

@@ -127,7 +127,7 @@ const layout = (t: ReturnType<typeof cooText>): ConnectionLayoutGroup[] => [
 /** The module with `plan` for its ChatGPT endpoints; tests pass one built on local fakes. */
 export const cooModule = (plan: ChatGPTPlan = chatgptPlan()) => ({
   id: COO_MODULE,
-  title: 'Coo Pet Provider',
+  title: 'Jingdianze Companion',
   description: 'DeepSeek, Qwen, Kimi, GLM, Doubao, MiniMax, StepFun, Baidu Qianfan, OpenRouter, OpenAI, Anthropic, Gemini and xAI by API key; a ChatGPT plan by signing in.',
   describe: { protocols: ['openai-responses', 'openai-chat', 'anthropic-messages', 'gemini'], auth: ['api-key', 'oauth'], local: false, input: ['text', 'image', 'audio', 'video'] },
   localize: (language) => {

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { BUILTIN_PACKS, figurePacks, INTRINSIC_SCALE, lookOf, lookPatch, readManifest, scanPacks } from '../src/packs.ts';
+import { BUILTIN_PACKS, figurePacks, INTRINSIC_SCALE, LEGACY_UPSTREAM_PACKS, lookOf, lookPatch, readManifest, scanPacks } from '../src/packs.ts';
 
 function pack(manifest: Record<string, unknown>, files: string[] = []): string {
   const dir = mkdtempSync(join(tmpdir(), 'pack-'));
@@ -15,10 +15,10 @@ const word = { id: 'beep', kind: 'motion', names: { zh: ['哔'] }, about: { zh: 
 const base = { manifest: 2, api: 2, id: 'robot', name: { zh: '机器人' }, about: { zh: '一个机器人' }, entry: 'figure.js', export: 'createBody', axes: [], presets: [], vocab: [word] };
 
 describe('figure packs', () => {
-  it('reads the built-in Coo, whale and Gemini Chan', () => {
+  it('ships only the 经典泽 pack', () => {
     const { packs, problems } = figurePacks([]);
     expect(problems).toEqual([]);
-    expect(packs.map((p) => p.id)).toEqual(['coo', 'whale', 'kitten', 'jingdianze']);
+    expect(packs.map((p) => p.id)).toEqual(['jingdianze']);
   });
 
   it('refuses a pack whose files lie outside it', () => {
@@ -34,25 +34,24 @@ describe('figure packs', () => {
     expect(readManifest(pack({ ...base, axes: [axis] }))).toMatch(/day/);
   });
 
-  it('a built-in id is not taken over by an installed pack, Coo\'s included', () => {
+  it('a built-in id is not taken over by an installed pack', () => {
     const root = mkdtempSync(join(tmpdir(), 'packs-'));
-    for (const id of ['whale', 'coo']) {
-      mkdirSync(join(root, id));
-      writeFileSync(join(root, id, 'figure.json'), JSON.stringify({ ...base, id }));
-    }
+    mkdirSync(join(root, 'jingdianze'));
+    writeFileSync(join(root, 'jingdianze', 'figure.json'), JSON.stringify({ ...base, id: 'jingdianze' }));
     const { packs, problems } = figurePacks([root]);
-    expect(packs.filter((p) => p.id === 'whale' || p.id === 'coo').map((p) => p.builtin)).toEqual([true, true]);
-    expect(problems).toHaveLength(2);
+    expect(packs.filter((p) => p.id === 'jingdianze').map((p) => p.builtin)).toEqual([true]);
+    expect(packs.some((p) => p.id === 'whale' || p.id === 'coo' || p.id === 'kitten')).toBe(false);
+    expect(problems).toHaveLength(1);
   });
 
   it('with a built-in pack\'s directory left out of the app, an installed pack with its id loads in its place', () => {
     const root = mkdtempSync(join(tmpdir(), 'packs-'));
     mkdirSync(join(root, '3401'));
-    writeFileSync(join(root, '3401', 'figure.json'), JSON.stringify({ ...base, id: 'whale' }));
-    const builtin = BUILTIN_PACKS.map((b) => (b.base === '/web/whale/' ? { ...b, dir: join(root, 'not-shipped') } : b));
+    writeFileSync(join(root, '3401', 'figure.json'), JSON.stringify({ ...base, id: 'jingdianze' }));
+    const builtin = BUILTIN_PACKS.map((b) => (b.base === '/web/jingdianze/' ? { ...b, dir: join(root, 'not-shipped') } : b));
     const { packs, problems } = scanPacks(builtin, [root]);
     expect(problems).toEqual([]);
-    expect(packs.map((p) => [p.id, p.builtin, p.base])).toEqual([['coo', true, '/web/coo/'], ['kitten', true, '/web/kitten/'], ['jingdianze', true, '/web/jingdianze/'], ['whale', false, '/packs/whale/']]);
+    expect(packs.map((p) => [p.id, p.builtin, p.base])).toEqual([['jingdianze', false, '/packs/jingdianze/']]);
   });
 
   it('refuses a word name a script could never write: a marker\'s separator in it, longer than an inline marker, or naming two words', () => {
@@ -150,7 +149,7 @@ describe('figure packs', () => {
   });
 
   it('Coo\'s pick is its skin\'s own fields, a pack\'s is the scheme', () => {
-    const { packs } = figurePacks([]);
+    const { packs } = scanPacks(LEGACY_UPSTREAM_PACKS, []);
     const coo = packs.find((p) => p.id === 'coo')!, whale = packs.find((p) => p.id === 'whale')!;
     const skin = { scheme: 'deepseek', palette: 'fox', head: 'cat', side: 'none', glasses: 'round', neck: 'none' };
     expect(lookOf(coo, skin)).toBe('fox-cat-none-round-none');

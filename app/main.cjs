@@ -438,7 +438,7 @@ function forward(request, url, origin) {
 }
 
 /** The latest Jingdianze Companion release, for the update status in the settings window's title bar. */
-const RELEASE_CHECK = 'https://api.github.com/repos/Pal-AI-Lab/Jingdianze Companion/releases/latest';
+const RELEASE_CHECK = 'https://api.github.com/repos/Chinallmapi/jingdianze-companion/releases/latest';
 /** Images of the extension market: package icons and screenshots of the official index, and GitHub avatars. */
 const MARKET_IMAGES = ['https://raw.githubusercontent.com/Pal-AI-Lab/cortico-extensions/', 'https://avatars.githubusercontent.com/'];
 const isLocal = (url) => /^(https?|wss?):\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\//.test(url);

@@ -11,6 +11,6 @@ export type { DesktopPetConfigSection, PetAction, PetSkin } from './config.ts';
 export { DesktopPetWorld, type ConfirmResult, type PetBotControls, type PetDialog, type PetDialogAnswer, type PetDialogHandle, type PetDialogInput, type PetDialogUpdate } from './world.ts';
 export { numberArg, stringArg, type DescribeTool, type PetStatus, type ToolArgs } from './status.ts';
 export { waitSeconds } from './cua/cua.ts';
-export { figurePacks, nameIn, type FigureManifest, type FigurePack, type FigurePreset } from './packs.ts';
+export { figurePacks, LEGACY_UPSTREAM_PACKS, nameIn, type FigureManifest, type FigurePack, type FigurePreset } from './packs.ts';
 export type { ModelLanguage } from './model-text.ts';
 export type { GuideRecord, PetAppAssembly } from './notice.ts';

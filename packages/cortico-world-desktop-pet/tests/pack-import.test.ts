@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { strToU8, zipSync } from 'fflate';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PackImporter, filesFromBundle, filesFromZip, type ImportFile } from '../src/pack-import.ts';
-import { BUILTIN_PACKS, figurePacks, scanPacks } from '../src/packs.ts';
+import { figurePacks, scanPacks, LEGACY_UPSTREAM_PACKS } from '../src/packs.ts';
 import { PetServer } from '../src/server.ts';
 import { petText } from '../src/i18n/index.ts';
 
@@ -41,7 +41,7 @@ const read = (files: ImportFile[] | string): ImportFile[] => { if (typeof files 
 describe('importing figure packs', () => {
   it('finds the packs in a zip some folders down, not a folder inside a pack, and installs the picked one under its id', async () => {
     const { imp, packDir } = importer();
-    const whale = { ...JSON.parse(readFileSync(join(FIXTURE, 'figure.json'), 'utf8')), id: 'whale' };
+    const whale = { ...JSON.parse(readFileSync(join(FIXTURE, 'figure.json'), 'utf8')), id: 'jingdianze' };
     const zip = zipSync({
       ...fixture('repo-main/packs/fixture/'),
       'repo-main/packs/fixture/extra/figure.json': strToU8('{}'),
@@ -126,7 +126,7 @@ describe('uninstalling figure packs', () => {
   async function served() {
     const root = mkdtempSync(join(tmpdir(), 'figures-remove-'));
     const packDir = join(root, 'figures'), devRoot = join(root, 'dev'), builtin = join(root, 'coo');
-    await cp(BUILTIN_PACKS[0]!.dir, builtin, { recursive: true });
+    await cp(LEGACY_UPSTREAM_PACKS[0]!.dir, builtin, { recursive: true });
     await cp(FIXTURE, join(packDir, 'old-name'), { recursive: true });
     await cp(FIXTURE, join(devRoot, 'dev-pack'), { recursive: true });
     writeFileSync(join(devRoot, 'dev-pack', 'figure.json'), JSON.stringify({ ...JSON.parse(readFileSync(join(FIXTURE, 'figure.json'), 'utf8')), id: 'dev-fixture' }));

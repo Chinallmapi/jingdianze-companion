@@ -133,12 +133,12 @@ export const S: Partial<typeof en> = {
   footSoftPost: (max: string) => `; presupuesto de la etapa ${max}.`,
 
   // onboarding.ts
-  obWho: 'Cortico',
-  obWelcome: '¡Te damos la bienvenida a Cortico! Configuremos tu primer Cortico Bot.',
+  obWho: 'Jingdianze Companion',
+  obWelcome: '¡Te damos la bienvenida a Jingdianze Companion! Configuremos tu primer Jingdianze Companion Bot.',
   obProvider: 'Primero, configura un proveedor de modelos:',
   obProviderNone: 'Aún no hay un proveedor de modelos utilizable',
   obProviderReady: 'Proveedor de modelos configurado',
-  obWorlds: 'Después, activa y configura los entornos externos a los que llega tu bot (Cortico Worlds). Para empezar, basta con el chat de la consola.',
+  obWorlds: 'Después, activa y configura los entornos externos a los que llega tu bot (Jingdianze Companion Worlds). Para empezar, basta con el chat de la consola.',
   obWorldsState: (labels: readonly string[]) =>
     `Actualmente hay ${labels.length} ${labels.length === 1 ? 'entorno externo activado' : 'entornos externos activados'}: ${labels.join(', ')}`,
   obPrompts: 'Por último, aquí se edita el prompt del sistema: quién es, cómo se comporta y cómo habla.',

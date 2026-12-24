@@ -417,7 +417,7 @@ function runPetHost({ url, parentPid = 0, tray: withTray = true }) {
       transparent: true, frame: false, resizable: false, movable: false, minimizable: false, maximizable: false,
       fullscreenable: false, skipTaskbar: true, hasShadow: false, show: false,
       ...(GNOME ? { type: 'dock' } : { alwaysOnTop: true }),
-      backgroundColor: '#00000000', title: 'Cortico',
+      backgroundColor: '#00000000', title: '经典泽',
       // Windows: Chromium-based apps treat a topmost window without WS_EX_TOOLWINDOW as covering them and stop painting while the pet takes the mouse
       ...(process.platform === 'win32' ? { type: 'toolbar' } : {}),
       webPreferences: {
@@ -510,7 +510,7 @@ function runPetHost({ url, parentPid = 0, tray: withTray = true }) {
 
   const openDress = (target = `${origin}/dress`) => {
     if (dress) { dress.show(); dress.focus(); return; }
-    dress = new BrowserWindow({ width: 980, height: 720, title: 'Cortico', autoHideMenuBar: true, webPreferences: { contextIsolation: true, sandbox: true } });
+    dress = new BrowserWindow({ width: 980, height: 720, title: '经典泽装扮', autoHideMenuBar: true, webPreferences: { contextIsolation: true, sandbox: true } });
     guard(dress.webContents);
     watchRenderer(dress.webContents, { name: '装扮窗口', log: warn });
     dress.on('closed', () => { dress = null; });

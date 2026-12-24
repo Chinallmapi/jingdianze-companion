@@ -21,7 +21,7 @@ const ru: Translation<CoreText> = {
 
   failure: {
     text: (n: number, status: number, reason: string, advice: string) => `Не удалось получить ответ от модели ${n} ${plural(n, 'раз', 'раза', 'раз')} подряд. Ошибка${status ? ` ${status}` : ''}: ${reason}.${advice && ` ${advice}`}`,
-    reasoningReplay: (n: number) => `Мои последние ${n} запросов к модели не удались: этот сервис требует возвращать рассуждения перед каждым вызовом инструмента, а в Jingdianze Companion это для него отключено. Пожалуйста, сообщите об этом разработчикам: https://github.com/Pal-AI-Lab/Jingdianze Companion/issues`,
+    reasoningReplay: (n: number) => `Мои последние ${n} запросов к модели не удались: этот сервис требует возвращать рассуждения перед каждым вызовом инструмента, а в Jingdianze Companion это для него отключено. Пожалуйста, сообщите об этом разработчикам: https://github.com/Chinallmapi/jingdianze-companion/issues`,
     advice: {
       key: 'Проверьте API Key на странице «Начало» в настройках: там можно проверить подключение.',
       model: 'Проверьте название модели на странице «Начало» в настройках: там можно проверить подключение.',

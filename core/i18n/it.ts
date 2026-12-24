@@ -15,7 +15,7 @@ const it: Translation<CoreText> = {
 
   failure: {
     text: (n: number, status: number, reason: string, advice: string) => `Le mie ultime ${n} richieste al modello non sono riuscite. Errore${status ? ` ${status}` : ''}: ${reason}.${advice && ` ${advice}`}`,
-    reasoningReplay: (n: number) => `Le mie ultime ${n} richieste al modello sono fallite: questo servizio richiede che il ragionamento venga rinviato prima di ogni chiamata a uno strumento, e Jingdianze Companion lo ha disattivato per lui. Segnalalo agli sviluppatori: https://github.com/Pal-AI-Lab/Jingdianze Companion/issues`,
+    reasoningReplay: (n: number) => `Le mie ultime ${n} richieste al modello sono fallite: questo servizio richiede che il ragionamento venga rinviato prima di ogni chiamata a uno strumento, e Jingdianze Companion lo ha disattivato per lui. Segnalalo agli sviluppatori: https://github.com/Chinallmapi/jingdianze-companion/issues`,
     advice: {
       key: "Controlla l'API Key nella pagina Inizio delle impostazioni, dove puoi testare la connessione.",
       model: 'Controlla il nome del modello nella pagina Inizio delle impostazioni, dove puoi testare la connessione.',

@@ -42,6 +42,9 @@ export const MANIFEST_OLDEST = 2;
 export const FIGURE_API_OLDEST = 2;
 /** The built-in body, and the one shown when the skin names a pack that is not there. */
 export const COO = 'coo';
+
+/** The figure the fork shows when the skin names none or a pack cannot load. */
+export const DEFAULT_FIGURE = 'jingdianze';
 /** Kinds a pack's own sounds are filed under, as web/sound.js mutes them (BODY_SOUND_KINDS). */
 export const PACK_SOUND_KINDS = ['move', 'touch', 'face', 'snore', 'talk'] as const;
 /** How a sound asked for while its last play has not ended plays (`repeat`, web/sound.js): over it, after fading it out, or not at all. */
@@ -397,12 +400,19 @@ export function readManifest(dir: string, builtin = false, skipped: string[] = [
 export interface PackProblem { dir: string; reason: string; loaded: boolean }
 export interface PackScan { packs: FigurePack[]; problems: PackProblem[] }
 
-/** The packs that ship with the World: directory and the URL path the pages load it from. */
+/** The one pack that ships with Jingdianze Companion. */
 export const BUILTIN_PACKS: ReadonlyArray<{ dir: string; base: string }> = [
+  { dir: fileURLToPath(new URL('../web/jingdianze/', import.meta.url)), base: '/web/jingdianze/' },
+];
+
+/**
+ * Upstream figure sources kept for fork regression tests only. They stay out of the installed package and the
+ * World's built-in list, so fans see no Coo, whale or kitten artwork in the appearance picker.
+ */
+export const LEGACY_UPSTREAM_PACKS: ReadonlyArray<{ dir: string; base: string }> = [
   { dir: fileURLToPath(new URL('../web/coo/', import.meta.url)), base: '/web/coo/' },
   { dir: fileURLToPath(new URL('../web/whale/', import.meta.url)), base: '/web/whale/' },
   { dir: fileURLToPath(new URL('../web/kitten/', import.meta.url)), base: '/web/kitten/' },
-  { dir: fileURLToPath(new URL('../web/jingdianze/', import.meta.url)), base: '/web/jingdianze/' },
 ];
 
 /** The built-in packs and those installed under `roots` (each subdirectory one pack); problems are worded in `language`. */

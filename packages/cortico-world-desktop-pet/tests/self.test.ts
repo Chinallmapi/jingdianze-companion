@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { DESKTOP_PET_DEFAULTS, PET_ACTIONS } from '../src/config.ts';
 import { PET_TEXT, petText } from '../src/i18n/index.ts';
 import type { Language } from 'cortico/core/language.ts';
-import { figurePacks } from '../src/packs.ts';
+import { figurePacks, scanPacks, LEGACY_UPSTREAM_PACKS } from '../src/packs.ts';
 import { planSettings } from '../src/self.ts';
 
 const cfg = () => structuredClone(DESKTOP_PET_DEFAULTS);
-const packs = figurePacks([]).packs;
+const packs = [...figurePacks([]).packs, ...scanPacks(LEGACY_UPSTREAM_PACKS, []).packs];
 
 describe('pet_set', () => {
   it('names every hover button in the consent bubble, in every language', () => {

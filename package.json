@@ -1,7 +1,7 @@
 {
   "name": "jingdianze-companion",
   "productName": "Jingdianze Companion",
-  "version": "0.2.30-jdz.1",
+  "version": "0.2.30-jdz.2",
   "private": true,
   "description": "Jingdianze Companion: a personal, AGPL fork of Coopanion featuring the 经典泽 original-art desktop pet",
   "license": "AGPL-3.0-or-later",

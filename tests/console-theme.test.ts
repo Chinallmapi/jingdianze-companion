@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { figurePacks } from 'cortico-world-desktop-pet';
+import { LEGACY_UPSTREAM_PACKS } from 'cortico-world-desktop-pet';
+import { scanPacks } from '../packages/cortico-world-desktop-pet/src/packs.ts';
 import { COO_SCHEME, figureSchemes, followPetLook, refreshFigureSchemes } from '../core/console-theme.ts';
 
-const packs = figurePacks([]).packs;
+const packs = scanPacks(LEGACY_UPSTREAM_PACKS, []).packs;
 const WHALE_SCHEMES = figureSchemes(packs);
 
 const theme = (dir: string) => JSON.parse(readFileSync(join(dir, 'theme.json'), 'utf8')) as { selectedId: string; mode: string; custom: Array<{ id: string; name: string }> };

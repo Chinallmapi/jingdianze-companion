@@ -90,10 +90,10 @@ describe('the introduction asks who Coo is', () => {
     const { run, shown, workspace, dressed, posted } = setup('zh', upToPersona({ index: PERSONAS.indexOf('winter') }));
     await run;
     const cards = shown.find((d) => d.text === coreText('zh').guide.askPersona)!;
-    expect(cards.input?.kind === 'choices' && cards.input.options.map((o) => o.label)).toEqual(PERSONAS.map((id) => coreText('zh').guide.personas[id].label));
-    expect(readFileSync(join(workspace, 'CONSTITUTION.md'), 'utf8')).toBe(readFileSync(personaFile('winter', 'zh'), 'utf8'));
-    expect(dressed).toEqual([{ figure: 'coo', palette: 'winter' }]);
-    expect(posted).toContain('/api/session/reload-prefix');
+    expect(cards.input?.kind === 'choices' && cards.input.options.map((o) => o.label)).toEqual(['经典泽']);
+    expect(readFileSync(join(workspace, 'CONSTITUTION.md'), 'utf8')).toBe(readFileSync(personaFile('coo', 'zh'), 'utf8'));
+    expect(dressed).toEqual([{ figure: 'jingdianze' }]);
+    expect(posted).not.toContain('/api/session/reload-prefix');
   }, 10_000);
 
   it('offers no whale on the Steam build, and leaves the persona as it was when closed', async () => {
@@ -119,9 +119,9 @@ describe('the introduction goes back a step', () => {
     const { run, shown, workspace, dressed, tracked } = setup('zh', [
       { index: LANGUAGES.indexOf('zh') }, { index: 0 }, { text: '小明' }, { done: true }, { index: 0 }, { done: true },
       // back from the persona cards to the source, past the line after it; another source, then a persona
-      { back: true }, { index: 5 }, { done: true }, { index: PERSONAS.indexOf('winter') },
+      { back: true }, { index: 5 }, { done: true }, { index: 0 },
       // back from how lively to the persona cards, and another persona
-      { back: true }, { index: PERSONAS.indexOf('heart') },
+      { back: true }, { index: 0 },
     ]);
     await run;
     expect(shown[0]!.back).toBeUndefined();
@@ -131,10 +131,10 @@ describe('the introduction goes back a step', () => {
     expect(sources[1]!.input?.kind === 'buttons' && sources[1]!.input.options.map((o) => !!o.primary)).toEqual(S.sources.map((_, i) => i === 0));
     const personas = shown.filter((d) => d.text === S.askPersona);
     expect(personas).toHaveLength(3);
-    expect(personas[2]!.input?.kind === 'choices' && personas[2]!.input.value).toBe(PERSONAS.indexOf('winter'));
-    expect(readFileSync(join(workspace, 'CONSTITUTION.md'), 'utf8')).toBe(readFileSync(personaFile('heart', 'zh'), 'utf8'));
-    expect(dressed).toEqual([{ figure: 'coo', palette: 'winter' }, { figure: 'coo', palette: 'heart' }]);
+    expect(personas[2]!.input?.kind === 'choices' && personas[2]!.input.value).toBe(0);
+    expect(readFileSync(join(workspace, 'CONSTITUTION.md'), 'utf8')).toBe(readFileSync(personaFile('coo', 'zh'), 'utf8'));
+    expect(dressed).toEqual([{ figure: 'jingdianze' }, { figure: 'jingdianze' }]);
     expect(tracked.filter(([type]) => type === 'source' || type === 'persona'))
-      .toEqual([['source', { answer: S.sources[5]![1] }], ['persona', { id: 'heart' }]]);
+      .toEqual([['source', { answer: S.sources[5]![1] }], ['persona', { id: 'coo' }]]);
   }, 10_000);
 });

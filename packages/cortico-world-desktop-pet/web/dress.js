@@ -58,7 +58,7 @@ document.head.append(cooStyle, skinStyle);
 const sfx = createSfx({ storageKey: 'cortico-pet.dress-sound.v1', volume: .35 });
 ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, () => sfx.unlock(), { capture: true }));
 
-let skin = normalizeSkin(null);
+let skin = { ...normalizeSkin(null), figure: 'jingdianze', scheme: '' };
 const root = document.documentElement;
 /** The pet's night/day setting. */
 let theme = root.dataset.theme;
@@ -156,10 +156,10 @@ const rates = { frameRate: RESTING_FPS, lockFrameRate: false };
 /** Until when (performance.now(), ms) the preview draws at the moving rate though the body stands: a switch is under way. */
 let smoothUntil = -Infinity;
 const smoothFor = (ms) => { smoothUntil = Math.max(smoothUntil, performance.now() + ms); };
-// a pack that will not load or breaks previews as Coo, as on the desktop
+// a pack that will not load or breaks previews falls back to 经典泽, as on the desktop
 function previewFailed(id, err) {
   console.error(err);
-  if (id !== 'coo' && wanted === id) void showFigure({ ...skin, figure: 'coo' });
+  if (id !== 'jingdianze' && wanted === id) void showFigure({ ...skin, figure: 'jingdianze', scheme: '' });
 }
 async function showFigure(s) {
   wanted = s.figure;
@@ -177,7 +177,7 @@ async function showFigure(s) {
       const look = JSON.stringify(s);
       if (shownLook && look !== shownLook) { restyle(body, preview); smoothFor(RESTYLE_MS); }
       shownLook = look;
-      if (s.figure !== 'coo') await body.setScheme(s.scheme, { fade: .4 });
+      if (s.figure !== 'coo' && s.scheme) await body.setScheme(s.scheme, { fade: .4 });
       return;
     }
     loading = mine;
@@ -283,9 +283,8 @@ function renderFigure() {
   const box = $('#optFigure');
   box.textContent = '';
   const opts = el('div', 'opts');
-  const choices = [{ id: 'coo', label: 'Coo', svg: `<svg viewBox="${CROP.palette}" aria-hidden="true">${mini('neutral', skin)}</svg>` },
-    // a pack shows its own picture whatever it wears; the rows below show the picks
-    ...packs.filter((p) => p.id !== 'coo').map((p) => ({ id: p.id, label: nameOf(p.name), thumb: p.thumb ? p.base + p.thumb : null, pack: p }))];
+  // a pack shows its own picture whatever it wears; the rows below show the picks
+  const choices = packs.filter((p) => p.id !== 'coo').map((p) => ({ id: p.id, label: nameOf(p.name), thumb: p.thumb ? p.base + p.thumb : null, pack: p }));
   for (const c of choices) {
     const b = el('button', 'opt wide figure', c.svg);
     b.setAttribute('aria-pressed', String(skin.figure === c.id));
@@ -295,7 +294,7 @@ function renderFigure() {
     b.addEventListener('click', () => {
       if (skin.figure === c.id) return;
       const pack = packs.find((p) => p.id === c.id);
-      apply({ ...skin, figure: c.id, ...(pack && c.id !== 'coo' ? { scheme: schemeOf(pack, picksOf(pack, '')) } : {}) }, true);
+      apply({ ...skin, figure: c.id, scheme: pack ? schemeOf(pack, picksOf(pack, '')) : '' }, true);
       sfx.sparkle(); body?.cue('cheer');
     });
     if (c.pack?.removable) {
@@ -417,7 +416,7 @@ const lookId = () => Date.now().toString(36) + Math.random().toString(36).slice(
 /** A new look's name: the pack and its preset, or Coo and its palette. */
 function lookName(s) {
   const pack = s.figure && s.figure !== 'coo' ? packs.find((p) => p.id === s.figure) : null;
-  if (!pack) return `Coo · ${cooName('palette', s.palette)}`;
+  if (!pack) return `经典泽 · ${cooName('palette', s.palette)}`;
   const preset = pack.presets.find((p) => p.id === s.scheme);
   return preset ? `${nameOf(pack.name)} · ${nameOf(preset.name)}` : nameOf(pack.name);
 }
@@ -704,7 +703,7 @@ const importDialog = (() => {
     if (dialogStop.signal.aborted) return;
     if (res.error) return note(t('remove.failed'), res.error);
     close();
-    if (skin.figure === pack.id) await apply({ ...skin, figure: 'coo' }, true);
+    if (skin.figure === pack.id) await apply({ ...skin, figure: 'jingdianze', scheme: '' }, true);
     $('#saved').textContent = t('remove.done', { name: nameOf(pack.name) });
     await loadPacks();
   }
