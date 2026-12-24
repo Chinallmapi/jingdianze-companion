@@ -17,11 +17,11 @@
 
 ## 当前仍是第一版原型
 
-- 产品元数据、11 种语言界面里的 `Coopanion` / `Coo` 文案和桌宠窗口标题已换牌；设置窗口图形字标、代码注释、内部环境变量、数据目录名等仍保留上游标识
-- 自动更新默认关闭，但更新源地址仍指向上游；发布前要改成自己的 Release 源，或彻底移除自动更新。`app/updater.cjs` 与 `app/main.cjs` 的更新地址尚未改
+- 产品元数据、11 种语言界面里的 `Coopanion` / `Coo` 文案、桌宠窗口标题、应用图标、数据目录名和发布地址已换成 `Jingdianze Companion` 与 `Chinallmapi/jingdianze-companion`；设置窗口保留了上游的 C 形动画字标（无障碍名称已更新），部分内部环境变量和代码注释仍保留上游名称
+- 自动更新默认关闭；`electron-builder.yml`、`app/main.cjs`、`app/updater.cjs` 和设置窗口的发布地址已指向 `Chinallmapi/jingdianze-companion`
 - 新形象是「静帧 + 48 帧待机循环 + kit 的外壳物理」，不是完整分件绑骨。用户提供的其余 WebM 动画目前只用了代表帧，后续可把工作、走路、睡觉等也扩成逐帧组
-- 已生成 Windows x64 **便携版 zip**（`dist/Jingdianze-Companion-0.2.30-jdz.1-win-x64-portable.zip`）；NSIS 安装包在下载 NSIS 资源时遇到网络超时，尚未产出
-- 装有官方上游 Coopanion 的机器上不要直接共用同一个安装目录；发布前建议把 `app/main.cjs` 中的数据目录也改成独立名称
+- 已生成 Windows x64 **NSIS 安装包**（`dist/Jingdianze-Companion-Setup-0.2.30-jdz.1.exe`）和**便携版 zip**（`dist/Jingdianze-Companion-0.2.30-jdz.1-win-x64-portable.zip`）；两个产物都未做代码签名，Windows 可能显示未知发布者
+- 公开源码仓库：<https://github.com/Chinallmapi/jingdianze-companion>；`vendor/cortico` 是子模块，克隆时执行 `git submodule update --init`
 - 美术素材由用户提供。代码按 AGPL-3.0-or-later；这些素材是否随源码一并公开、以什么许可公开，发布前要由用户决定
 
 ## 开发
@@ -36,10 +36,10 @@ pnpm run dev
 
 ## 对外开源与粉丝分发
 
-1. 在 GitHub 等平台新建公开仓库，推送本仓库源码（包含 `LICENSE`、`FORK.md` 与 `packages/cortico-world-desktop-pet/web/jingdianze/` 的美术素材）；`vendor/cortico` 是指向上游公开仓库的 git submodule，clone 后执行 `git submodule update --init`。
-2. 发布二进制前，把 `package.json` 的 `homepage`、`app/main.cjs` 和 `app/updater.cjs` 中的 GitHub 地址换成自己的仓库，或保持自动更新默认关闭并在界面中去掉更新检查；否则手动检查更新仍会指向 Coopanion 上游。
-3. Windows 安装包/便携版用 `pnpm run build:installer` 构建；设 `COOPANION_CHANNEL=portable` 生成便携 zip。产物在 `dist/`。
+1. 公开仓库地址是 <https://github.com/Chinallmapi/jingdianze-companion>，包含 `LICENSE`、`FORK.md` 与 `packages/cortico-world-desktop-pet/web/jingdianze/` 的美术素材；fresh clone 后执行 `git submodule update --init`。
+2. Windows 安装包/便携版用 `pnpm run build:installer` 构建；设 `COOPANION_CHANNEL=portable` 生成便携 zip。产物在 `dist/`。本机 `pnpm run build:installer` 若遇 NSIS 下载超时或 `mmap` 失败，可把 `TEMP` / `TMP` 指到工作区可写目录，并用 `ELECTRON_BUILDER_NSIS_DIR` 指向解压后的 NSIS 工具链。
+3. 当前 GitHub Release 和资产见 <https://github.com/Chinallmapi/jingdianze-companion/releases>。
 4. 粉丝拿到的每条下载链接旁给同一版本的完整源码链接（或随包附源码归档），保留上游 `LICENSE`、版权声明和本 `FORK.md`。这是 AGPL-3.0-or-later 对二进制分发的要求。
 5. 粉丝第一次运行需在设置窗口连接一个模型服务（支持 DeepSeek、豆包等，需自己的 API Key 或账号）；不想配置 Key 的路线是之后加一个自建的中转服务，不能把开发者的 Key 打进安装包。
 
-当前 `FORK.md` 对应的是一份本地修改，还没有远程仓库、签名安装包或公开发布。
+当前产物为未签名的本地构建，发布前可再检查安装、卸载和自动更新流程。
