@@ -1,8 +1,8 @@
 /**
- * Coopanion main process.
+ * Jingdianze Companion main process.
  *
  * Two modes share this executable:
- * - the app: tray icon, the settings window (Coopanion's own front end, `build/console`, served under
+ * - the app: tray icon, the settings window (Jingdianze Companion's own front end, `build/console`, served under
  *   `/coopanion/` on the Core child's console origin in a session of its own, see serveWindow), and
  *   the Core child process (`core-host.cjs`). A start shows the pet and the tray icon only; the settings window opens from the tray, the pet's menu, or when the pet asks for
  *   a missing model key (`core/companion.ts`). Closing the settings window ends its renderer, unless a page holds unsaved
@@ -19,14 +19,14 @@
  *
  * Every file the app writes lives under one data directory: on Windows `data\` beside the program when
  * packaged, or for the installed build the data an earlier start used when the program has none beside it
- * (`data-dir.cjs`, whose record in `%LOCALAPPDATA%\Coopanion` is the one file outside it); the uninstaller
+ * (`data-dir.cjs`, whose record in `%LOCALAPPDATA%\Jingdianze Companion` is the one file outside it); the uninstaller
  * leaves it. A portable folder copied whole is a second pet with its own data. The Steam build,
- * whose install directory Steam deletes on uninstall, uses `%APPDATA%\Coopanion`; on macOS
- * `~/Library/Application Support/Coopanion`, since the .app is not a place to write; on Linux
- * `~/.config/Coopanion` (an AppImage is mounted read-only, a deb installs under /opt); from
+ * whose install directory Steam deletes on uninstall, uses `%APPDATA%\Jingdianze Companion`; on macOS
+ * `~/Library/Application Support/Jingdianze Companion`, since the .app is not a place to write; on Linux
+ * `~/.config/Jingdianze Companion` (an AppImage is mounted read-only, a deb installs under /opt); from
  * source `build/data`; or `CORTICO_COMPANION_DATA`. It holds `home/` (deployment, endpoint,
  * Memory), `extensions/` (Worlds and providers installed from npm), `logs/`, `tmp/` (the process
- * temp directory), `pnpm/` (store and caches for extension installs, in `%LOCALAPPDATA%\Coopanion` when the
+ * temp directory), `pnpm/` (store and caches for extension installs, in `%LOCALAPPDATA%\Jingdianze Companion` when the
  * volume holds no junctions), and the Chromium profiles.
  *
  * On macOS the app lives in the menu bar (the Info.plist sets LSUIElement): no Dock icon, except
@@ -72,7 +72,7 @@ const WINDOW_ICON = join(ICONS, process.platform === 'win32' ? 'icon.ico' : 'ico
  * The AppUserModelID, by which Windows groups taskbar buttons and picks their icon: electron-builder.yml's appId for
  * a packaged build, an id of its own for a run from source, which would otherwise lend the installed app electron.exe's icon.
  */
-const APP_ID = app.isPackaged ? 'ai.pal.coopanion' : 'ai.pal.coopanion.dev';
+const APP_ID = app.isPackaged ? 'cn.pjang.jingdianze' : 'cn.pjang.jingdianze.dev';
 /** The build's channel and, for `steam`, its Steam app id (see the module header). */
 const BUILD = JSON.parse(readTextFile(join(APP_ROOT, 'package.json'))).coopanion ?? {};
 const STEAM = BUILD.channel === 'steam';
@@ -83,11 +83,11 @@ const WINDOWS_INSTALL = app.isPackaged && WIN && !STEAM && !PORTABLE;
 const INSTALLED = WINDOWS_INSTALL && !process.env.CORTICO_COMPANION_DATA;
 const PROGRAM_DIR = dirname(process.execPath);
 const BESIDE = join(PROGRAM_DIR, 'data');
-const DATA_RECORD = process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Coopanion', 'data-location.json') : null;
+const DATA_RECORD = process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Jingdianze Companion', 'data-location.json') : null;
 const located = INSTALLED && DATA_RECORD ? locateData({ programDir: PROGRAM_DIR, record: readRecord(DATA_RECORD) }) : null;
 const DATA = process.env.CORTICO_COMPANION_DATA
   || (!app.isPackaged ? join(APP_ROOT, 'build', 'data')
-    : MAC || LINUX || STEAM ? join(app.getPath('appData'), 'Coopanion') : located?.use ?? BESIDE);
+    : MAC || LINUX || STEAM ? join(app.getPath('appData'), 'Jingdianze Companion') : located?.use ?? BESIDE);
 
 if (WINDOWS_INSTALL && process.argv.includes('--quit-for-installer')) {
   app.setPath('userData', DATA);
@@ -106,7 +106,7 @@ function askDataLocation({ ask, record }) {
   const language = configuredLanguage(join(record.data, 'home')) ?? systemLanguage(app);
   const t = textOf(language);
   const when = new Date(record.startedAt).toLocaleString(language);
-  const box = (options) => dialog.showMessageBoxSync({ title: 'Coopanion', noLink: true, defaultId: 0, ...options });
+  const box = (options) => dialog.showMessageBoxSync({ title: 'Jingdianze Companion', noLink: true, defaultId: 0, ...options });
   const bind = (data) => {
     writeRecord(DATA_RECORD, { data, program: PROGRAM_DIR, startedAt: record.startedAt });
     return true;
@@ -134,12 +134,12 @@ function askDataLocation({ ask, record }) {
 }
 if (located?.ask && !PET_HOST) {
   // Chromium's own files for these dialogs go to the temp directory
-  app.setPath('userData', join(app.getPath('temp'), 'Coopanion'));
+  app.setPath('userData', join(app.getPath('temp'), 'Jingdianze Companion'));
   app.whenReady().then(() => {
     if (askDataLocation(located)) app.relaunch();
     app.exit(0);
   }).catch((err) => {
-    dialog.showErrorBox('Coopanion', String(err?.message ?? err));
+    dialog.showErrorBox('Jingdianze Companion', String(err?.message ?? err));
     app.exit(1);
   });
   return;
@@ -162,26 +162,26 @@ function dataWritable() {
 }
 if (INSTALLED && !dataWritable()) {
   // Chromium's own files for this one dialog go to the temp directory
-  app.setPath('userData', join(app.getPath('temp'), 'Coopanion'));
+  app.setPath('userData', join(app.getPath('temp'), 'Jingdianze Companion'));
   app.whenReady().then(() => {
     const { configuredLanguage, systemLanguage, textOf } = require('./i18n/index.cjs');
     const t = textOf(configuredLanguage(join(DATA, 'home')) ?? systemLanguage(app));
-    const suggested = join(process.env.LOCALAPPDATA ?? app.getPath('home'), 'Programs', 'Coopanion');
-    dialog.showErrorBox('Coopanion', t.dataNotWritable(DATA, suggested));
+    const suggested = join(process.env.LOCALAPPDATA ?? app.getPath('home'), 'Programs', 'Jingdianze Companion');
+    dialog.showErrorBox('Jingdianze Companion', t.dataNotWritable(DATA, suggested));
     app.exit(1);
   });
   return;
 }
 
 /**
- * An install made through the installer's pages sits in %LOCALAPPDATA%\Programs\Coopanion: the per-user
+ * An install made through the installer's pages sits in %LOCALAPPDATA%\Programs\Jingdianze Companion: the per-user
  * install mode (installer/nsis.nsh's customInstallMode) sets that after its customInit ran. Updates of 0.1.14 to
- * 0.1.16, which install silently and so keep customInit's choice, put the program in %USERPROFILE%\Coopanion and
+ * 0.1.16, which install silently and so keep customInit's choice, put the program in %USERPROFILE%\Jingdianze Companion and
  * left data\ in the old place. The first start in the new place takes that data\ back. When the app has run here since, this data\ may
  * be the one in use, so a dialog asks first (askRestoreStranded); taking the old one back then happens on the
  * next start, before anything here is open, and keeps this one beside it as data-replaced-<time>.
  */
-const STRANDED_DIR = process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Programs', 'Coopanion') : null;
+const STRANDED_DIR = process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Programs', 'Jingdianze Companion') : null;
 const STRANDED_DATA = STRANDED_DIR && join(STRANDED_DIR, 'data');
 /** The answer to that dialog: `restore` or `keep`. */
 const STRANDED_CHOICE = join(DATA, 'stranded-data-choice');
@@ -190,7 +190,7 @@ const STRANDED_CHOICE = join(DATA, 'stranded-data-choice');
 function restoreStrandedData() {
   if (!STRANDED_DATA || STRANDED_DATA.toLowerCase() === DATA.toLowerCase()) return false;
   // an install still living there is its own install, not a leftover
-  if (!existsSync(join(STRANDED_DATA, 'home')) || existsSync(join(STRANDED_DIR, 'Coopanion.exe'))) return false;
+  if (!existsSync(join(STRANDED_DATA, 'home')) || existsSync(join(STRANDED_DIR, 'Jingdianze Companion.exe'))) return false;
   const choice = existsSync(STRANDED_CHOICE) ? readTextFile(STRANDED_CHOICE) : '';
   if (choice === 'keep') return false;
   if (choice !== 'restore' && existsSync(join(DATA, 'home'))) return true;
@@ -259,7 +259,7 @@ const petHost = [process.execPath, ...app.isPackaged ? [] : [APP_ROOT], ...proce
 /**
  * Whether the data directory's volume holds junctions; FAT, exFAT and most network shares do not. pnpm registers each
  * project it installs into with a link in its store, so on such a volume the store and caches live in
- * `%LOCALAPPDATA%\Coopanion\pnpm` and node_modules hold the packages themselves.
+ * `%LOCALAPPDATA%\Jingdianze Companion\pnpm` and node_modules hold the packages themselves.
  */
 function dataHoldsLinks() {
   if (process.platform !== 'win32') return true;
@@ -273,7 +273,7 @@ function dataHoldsLinks() {
   return true;
 }
 const LINKS = dataHoldsLinks();
-const PNPM_DIR = LINKS ? join(DATA, 'pnpm') : join(process.env.LOCALAPPDATA ?? app.getPath('temp'), 'Coopanion', 'pnpm');
+const PNPM_DIR = LINKS ? join(DATA, 'pnpm') : join(process.env.LOCALAPPDATA ?? app.getPath('temp'), 'Jingdianze Companion', 'pnpm');
 
 const core = new CoreHost({
   appRoot: APP_ROOT,
@@ -437,8 +437,8 @@ function forward(request, url, origin) {
   });
 }
 
-/** The latest Coopanion release, for the update status in the settings window's title bar. */
-const RELEASE_CHECK = 'https://api.github.com/repos/Pal-AI-Lab/Coopanion/releases/latest';
+/** The latest Jingdianze Companion release, for the update status in the settings window's title bar. */
+const RELEASE_CHECK = 'https://api.github.com/repos/Pal-AI-Lab/Jingdianze Companion/releases/latest';
 /** Images of the extension market: package icons and screenshots of the official index, and GitHub avatars. */
 const MARKET_IMAGES = ['https://raw.githubusercontent.com/Pal-AI-Lab/cortico-extensions/', 'https://avatars.githubusercontent.com/'];
 const isLocal = (url) => /^(https?|wss?):\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\//.test(url);
@@ -506,7 +506,7 @@ function openSettings(path = '') {
   const area = screen.getPrimaryDisplay().workAreaSize;
   settings = new BrowserWindow({
     ...readSettingsSize(join(userData, 'settings-size.json'), area),
-    title: 'Coopanion', icon: WINDOW_ICON, autoHideMenuBar: true, show: false,
+    title: 'Jingdianze Companion', icon: WINDOW_ICON, autoHideMenuBar: true, show: false,
     ...settingsChromeOptions(process.platform),
     backgroundColor: '#f4f5f4',
     webPreferences: { partition: SETTINGS_PARTITION, preload: join(__dirname, 'settings-preload.cjs'), contextIsolation: true, sandbox: true, spellcheck: false },
@@ -514,7 +514,7 @@ function openSettings(path = '') {
   // the taskbar button takes its icon and relaunch target from the running program, not from a pinned
   // shortcut to the same app id whose program has moved (a reinstall elsewhere, a new portable folder)
   if (process.platform === 'win32' && app.isPackaged) {
-    settings.setAppDetails({ appId: APP_ID, appIconPath: process.execPath, appIconIndex: 0, relaunchCommand: `"${process.execPath}"`, relaunchDisplayName: 'Coopanion' });
+    settings.setAppDetails({ appId: APP_ID, appIconPath: process.execPath, appIconIndex: 0, relaunchCommand: `"${process.execPath}"`, relaunchDisplayName: 'Jingdianze Companion' });
   }
   settings.once('ready-to-show', () => bringForward(settings));
   settings.on('page-title-updated', (e) => e.preventDefault());
@@ -580,7 +580,7 @@ async function ensurePet() {
  */
 const AUTOSTART = join(app.getPath('home'), '.config', 'autostart', 'coopanion.desktop');
 const LOGIN_ARGS = ['--background'];
-const LOGIN_NAME = PORTABLE ? `Coopanion ${PROGRAM_DIR}` : undefined;
+const LOGIN_NAME = PORTABLE ? `Jingdianze Companion ${PROGRAM_DIR}` : undefined;
 const loginItem = {
   get: () => (LINUX ? existsSync(AUTOSTART)
     : LOGIN_NAME ? app.getLoginItemSettings().launchItems.some((item) => item.name === LOGIN_NAME)
@@ -590,7 +590,7 @@ const loginItem = {
     if (!on) { rmSync(AUTOSTART, { force: true }); return; }
     const exe = process.env.APPIMAGE || process.execPath;
     mkdirSync(dirname(AUTOSTART), { recursive: true });
-    writeFileSync(AUTOSTART, `[Desktop Entry]\nType=Application\nName=Coopanion\nExec="${exe}" --background\nX-GNOME-Autostart-enabled=true\n`);
+    writeFileSync(AUTOSTART, `[Desktop Entry]\nType=Application\nName=Jingdianze Companion\nExec="${exe}" --background\nX-GNOME-Autostart-enabled=true\n`);
   },
 };
 
@@ -654,7 +654,7 @@ async function popupTray() {
 
 function refreshTray() {
   if (!tray) return;
-  tray.setToolTip(clickThrough ? T().trayClickThroughTip : 'Coopanion');
+  tray.setToolTip(clickThrough ? T().trayClickThroughTip : 'Jingdianze Companion');
   if (LINUX) tray.setContextMenu(Menu.buildFromTemplate(trayItems()));
 }
 
@@ -726,8 +726,8 @@ core.on('state', (state, exit) => {
     : exit.kind === 'ports-busy' ? T().corePortsBusy(exit.from, exit.to)
       : exit.kind === 'incomplete' ? T().coreIncomplete(RELEASES_URL, exit.logFile)
         : exit.kind === 'failed' ? T().coreFailed(exit.times, exit.code, exit.logFile) : T().coreRestarting(exit.code);
-  if (Notification.isSupported()) new Notification({ title: 'Coopanion', body: detail, icon: WINDOW_ICON }).show();
-  if (state === 'failed') dialog.showErrorBox('Coopanion', detail);
+  if (Notification.isSupported()) new Notification({ title: 'Jingdianze Companion', body: detail, icon: WINDOW_ICON }).show();
+  if (state === 'failed') dialog.showErrorBox('Jingdianze Companion', detail);
 });
 
 core.on('open', (path) => openSettings(path));
@@ -768,7 +768,7 @@ app.on('before-quit', (e) => {
 function askRestoreStranded() {
   const response = dialog.showMessageBoxSync({
     type: 'question',
-    title: 'Coopanion',
+    title: 'Jingdianze Companion',
     message: T().strandedMessage,
     detail: T().strandedDetail(STRANDED_DATA, dirname(DATA)),
     buttons: [T().strandedRestore, T().strandedKeep],
@@ -807,7 +807,7 @@ app.whenReady().then(() => {
   if (WINDOWS_INSTALL) {
     const failure = takeInstallerFailure(PROGRAM_DIR);
     if (failure) void dialog.showMessageBox({
-      type: 'warning', title: 'Coopanion', message: T().installUpdateFailed(failure.version), detail: failure.logFile,
+      type: 'warning', title: 'Jingdianze Companion', message: T().installUpdateFailed(failure.version), detail: failure.logFile,
     });
   }
   // figure packs from the Workshop: more pack directories for the desktop-pet World (core/companion.ts)

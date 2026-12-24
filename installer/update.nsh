@@ -363,7 +363,7 @@ Function InstallPayload
   Call SaveRegistration
   IfErrors rollback
 
-  StrCpy $failure "close Coopanion"
+  StrCpy $failure "close Jingdianze Companion"
 wait_for_app:
   !insertmacro waitForApp
   ${If} $0 != 0

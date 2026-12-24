@@ -18,7 +18,7 @@ const { createWriteStream, existsSync, mkdirSync, writeFileSync } = require('nod
 const { dirname, join } = require('node:path');
 const { readTextFile } = require('./read-text.cjs');
 
-const RELEASES_URL = 'https://github.com/Pal-AI-Lab/Coopanion/releases/latest';
+const RELEASES_URL = 'https://github.com/Chinallmapi/jingdianze-companion/releases/latest';
 /** Releases come out at most a few times a day; a run left open for days still hears of them the same day. */
 const CHECK_EVERY_MS = 6 * 3600_000;
 

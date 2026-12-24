@@ -6,7 +6,7 @@
   "description": "Jingdianze Companion: a personal, AGPL fork of Coopanion featuring the 经典泽 original-art desktop pet",
   "license": "AGPL-3.0-or-later",
   "author": "PJang; upstream Pal-AI-Lab",
-  "homepage": "https://github.com/Pal-AI-Lab/Coopanion",
+  "homepage": "https://github.com/Chinallmapi/jingdianze-companion",
   "type": "module",
   "main": "app/main.cjs",
   "packageManager": "pnpm@11.28.6",
@@ -64,5 +64,12 @@
     "tar-stream": "3.2.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chinallmapi/jingdianze-companion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Chinallmapi/jingdianze-companion/issues"
   }
 }
