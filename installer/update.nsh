@@ -123,7 +123,7 @@ FunctionEnd
 !macroend
 
 !macro moveProgramFile NAME
-  !if "${NAME}" != "Coopanion.exe"
+  !if "${NAME}" != "Jingdianze Companion.exe"
     !insertmacro moveEntry "${NAME}"
   !endif
 !macroend
@@ -132,11 +132,11 @@ Function MoveProgramFiles
   ClearErrors
   ; Hide the launch entry before moving dependencies and publish it last.
   ${If} $moveFrom == $INSTDIR
-    !insertmacro moveEntry "Coopanion.exe"
+    !insertmacro moveEntry "Jingdianze Companion.exe"
   ${EndIf}
   !insertmacro forProgramFiles moveProgramFile
   ${If} $moveTo == $INSTDIR
-    !insertmacro moveEntry "Coopanion.exe"
+    !insertmacro moveEntry "Jingdianze Companion.exe"
   ${EndIf}
   StrCpy $failedFile ""
 FunctionEnd

@@ -1,9 +1,9 @@
 ; Top-level names owned by released Windows installers. Keep retired names for upgrades.
 !macro forProgramFiles OP
-  !insertmacro ${OP} "Coopanion.exe"
+  !insertmacro ${OP} "Jingdianze Companion.exe"
   !insertmacro ${OP} "resources"
   !insertmacro ${OP} "locales"
-  !insertmacro ${OP} "Uninstall Coopanion.exe"
+  !insertmacro ${OP} "Uninstall Jingdianze Companion.exe"
   !insertmacro ${OP} "chrome_100_percent.pak"
   !insertmacro ${OP} "chrome_200_percent.pak"
   !insertmacro ${OP} "d3dcompiler_47.dll"
