@@ -11,7 +11,7 @@ import { S as ru } from './strings.ru.ts';
 
 const zh = {
   title: '电脑操作',
-  enabled: '让 经典泽 操作这台电脑',
+  enabled: '让 泽宝 操作这台电脑',
   control: '允许操作鼠标和键盘',
   controlHint: '关闭时只能查看屏幕。',
   permission: '询问时机',
@@ -30,23 +30,23 @@ const zh = {
   enabledLabel: '使用电脑',
   controlLabel: '鼠标与键盘',
   /** The dialog before computer use is turned on: `riskDanger` is drawn bold between `riskLead` and `riskAfter`, `risks` in red. */
-  riskTitle: '让 经典泽 操作这台电脑？',
-  riskLead: '打开后，经典泽 将会观察你的屏幕，操作你的鼠标和键盘。',
+  riskTitle: '让 泽宝 操作这台电脑？',
+  riskLead: '打开后，泽宝 将会观察你的屏幕，操作你的鼠标和键盘。',
   riskDanger: '这可能非常危险',
   riskAfter: '，请确认你理解以下内容：',
-  risks: ['屏幕截图（可能包含你的隐私内容，如聊天记录）将会发给上游模型服务', '经典泽 可能会点错地方、打错字，或者进入错误的窗口。时刻确保你能随时观察并打断 经典泽。', '付款、密码一类涉及敏感信息、现实操作或无法撤回的操作，请不要交给 经典泽。'] as string[],
-  riskNote: '经典泽 会在你操作鼠标或键盘时自动停止。你可以随时关闭这个功能。',
+  risks: ['屏幕截图（可能包含你的隐私内容，如聊天记录）将会发给上游模型服务', '泽宝 可能会点错地方、打错字，或者进入错误的窗口。时刻确保你能随时观察并打断 泽宝。', '付款、密码一类涉及敏感信息、现实操作或无法撤回的操作，请不要交给 泽宝。'] as string[],
+  riskNote: '泽宝 会在你操作鼠标或键盘时自动停止。你可以随时关闭这个功能。',
   riskOk: '打开',
   hoverRiskTitle: "把电脑操作加进悬停按钮？",
-  hoverRiskLead: "加上后，在 经典泽 旁边点这个按钮就能直接打开或关闭电脑操作，不再询问。打开后，经典泽 将会观察你的屏幕，操作你的鼠标和键盘。",
+  hoverRiskLead: "加上后，在 泽宝 旁边点这个按钮就能直接打开或关闭电脑操作，不再询问。打开后，泽宝 将会观察你的屏幕，操作你的鼠标和键盘。",
   hoverRiskOk: "加上按钮",
 };
 
 export const en: typeof zh = {
   title: 'Computer use',
-  enabled: 'Let 经典泽 use this computer',
+  enabled: 'Let 泽宝 use this computer',
   control: 'Allow the mouse and keyboard',
-  controlHint: 'When off, 经典泽 can only look at the screen.',
+  controlHint: 'When off, 泽宝 can only look at the screen.',
   permission: 'When to ask you',
   levels: { 'ask-each-turn': 'Every turn', 'ask-before-acting': 'Before acting', 'ask-once': 'Once', 'never-ask': 'Never' },
   levelHints: {
@@ -62,15 +62,15 @@ export const en: typeof zh = {
   saveFailed: (why: string) => `Not saved: ${why}`,
   enabledLabel: 'Use the computer',
   controlLabel: 'Mouse and keyboard',
-  riskTitle: 'Let 经典泽 use this computer?',
-  riskLead: 'Once this is on, 经典泽 will watch your screen and use your mouse and keyboard. ',
+  riskTitle: 'Let 泽宝 use this computer?',
+  riskLead: 'Once this is on, 泽宝 will watch your screen and use your mouse and keyboard. ',
   riskDanger: 'This can be very dangerous',
   riskAfter: '; make sure you understand the following:',
-  risks: ['Screenshots, which may show private things such as your chats, are sent to the model service you use', '经典泽 may click the wrong place, mistype, or end up in the wrong window. Always make sure you can watch and stop 经典泽 at any time.', 'Do not hand 经典泽 payments, passwords or anything else that involves sensitive information, real-world actions or cannot be undone.'],
-  riskNote: '经典泽 stops automatically when you use the mouse or keyboard. You can turn this off at any time.',
+  risks: ['Screenshots, which may show private things such as your chats, are sent to the model service you use', '泽宝 may click the wrong place, mistype, or end up in the wrong window. Always make sure you can watch and stop 泽宝 at any time.', 'Do not hand 泽宝 payments, passwords or anything else that involves sensitive information, real-world actions or cannot be undone.'],
+  riskNote: '泽宝 stops automatically when you use the mouse or keyboard. You can turn this off at any time.',
   riskOk: 'Turn on',
   hoverRiskTitle: "Add computer use to the hover buttons?",
-  hoverRiskLead: "Once added, clicking this button beside 经典泽 turns computer use on or off at once, without asking again. While it is on, 经典泽 watches your screen and uses your mouse and keyboard.",
+  hoverRiskLead: "Once added, clicking this button beside 泽宝 turns computer use on or off at once, without asking again. While it is on, 泽宝 watches your screen and uses your mouse and keyboard.",
   hoverRiskOk: "Add button",
 };
 

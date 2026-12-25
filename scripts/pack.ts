@@ -149,7 +149,7 @@ const skip = (base: string) => (src: string) => {
   // the top-level extensions/ of the staged Cortico is a junction to the developer's own data
   if (rel[0] === 'extensions') return false;
   // the fork ships only its own 经典泽 figure pack; upstream mascot art stays as test sources
-  if (rel[0] === 'web' && ['coo', 'whale', 'kitten'].includes(rel[1])) return false;
+  if (rel[0] === 'web' && ['coo', 'whale', 'kitten'].includes(rel[1]) && !(rel[1] === 'coo' && (rel[2] === undefined || rel[2] === 'coo.js'))) return false;
   // the Steam build's whale comes from the Workshop, and Gemini Chan is left out of it as the whale is
   if (STEAM && (rel[1] === 'whale' || rel[1] === 'kitten') && (rel[0] === 'web' || rel[0] === 'examples')) return false;
   return !rel.some((p) => ['node_modules', '.git', 'tests', 'scratch'].includes(p));

@@ -50,7 +50,7 @@ export const S: Partial<typeof en> = {
       default: return `${b} ist hart aufgeschlagen und war kurz k. o.`;
     }
   },
-  figure: (kind: string, name: string, b: string): string => (kind === 'figure' ? `Du hast ${b} auf ${name} umgestellt` : kind === 'dress' ? `Du hast das Outfit von ${b} geändert` : `${name} konnte nicht angezeigt werden; zu 经典泽 gewechselt`),
+  figure: (kind: string, name: string, b: string): string => (kind === 'figure' ? `Du hast ${b} auf ${name} umgestellt` : kind === 'dress' ? `Du hast das Outfit von ${b} geändert` : `${name} konnte nicht angezeigt werden; zu 泽宝 gewechselt`),
   /** A figure's failure line with the reason its page gave. */
   figureWhy: (line: string, reason: string): string => `${line}: ${reason}`,
 };

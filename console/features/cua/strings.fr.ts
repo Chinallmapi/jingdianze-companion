@@ -2,9 +2,9 @@ import type { en } from './strings.ts';
 
 export const S: Partial<typeof en> = {
   title: "Contrôle de l'ordinateur",
-  enabled: 'Laisser 经典泽 utiliser cet ordinateur',
+  enabled: 'Laisser 泽宝 utiliser cet ordinateur',
   control: 'Autoriser la souris et le clavier',
-  controlHint: "Désactivé, 经典泽 peut seulement regarder l'écran.",
+  controlHint: "Désactivé, 泽宝 peut seulement regarder l'écran.",
   permission: 'Quand vous demander',
   levels: { 'ask-each-turn': 'À chaque tour', 'ask-before-acting': "Avant d'agir", 'ask-once': 'Une fois', 'never-ask': 'Jamais' },
   levelHints: {
@@ -20,14 +20,14 @@ export const S: Partial<typeof en> = {
   saveFailed: (why: string) => `Non enregistré : ${why}`,
   enabledLabel: "Utiliser l'ordinateur",
   controlLabel: 'Souris et clavier',
-  riskTitle: 'Laisser 经典泽 utiliser cet ordinateur ?',
-  riskLead: 'Une fois activé, 经典泽 regardera votre écran et utilisera votre souris et votre clavier. ',
+  riskTitle: 'Laisser 泽宝 utiliser cet ordinateur ?',
+  riskLead: 'Une fois activé, 泽宝 regardera votre écran et utilisera votre souris et votre clavier. ',
   riskDanger: 'Cela peut être très dangereux',
   riskAfter: ' ; assurez-vous de bien comprendre ce qui suit :',
-  risks: ['Les captures d\'écran (qui peuvent montrer des contenus privés, comme vos conversations) sont envoyées au service de modèle que vous utilisez', '经典泽 peut cliquer au mauvais endroit, faire des fautes de frappe ou se retrouver dans la mauvaise fenêtre. Assurez-vous toujours de pouvoir surveiller et interrompre 经典泽 à tout moment.', 'Ne confiez pas à 经典泽 les paiements, les mots de passe ni rien qui touche à des informations sensibles, à des actions réelles ou à ce qui ne peut pas être annulé.'],
-  riskNote: '经典泽 s\'arrête automatiquement dès que vous utilisez la souris ou le clavier. Vous pouvez désactiver cette fonction à tout moment.',
+  risks: ['Les captures d\'écran (qui peuvent montrer des contenus privés, comme vos conversations) sont envoyées au service de modèle que vous utilisez', '泽宝 peut cliquer au mauvais endroit, faire des fautes de frappe ou se retrouver dans la mauvaise fenêtre. Assurez-vous toujours de pouvoir surveiller et interrompre 泽宝 à tout moment.', 'Ne confiez pas à 泽宝 les paiements, les mots de passe ni rien qui touche à des informations sensibles, à des actions réelles ou à ce qui ne peut pas être annulé.'],
+  riskNote: '泽宝 s\'arrête automatiquement dès que vous utilisez la souris ou le clavier. Vous pouvez désactiver cette fonction à tout moment.',
   riskOk: 'Activer',
   hoverRiskTitle: "Ajouter le contrôle de l'ordinateur aux boutons au survol ?",
-  hoverRiskLead: "Une fois ajouté, un clic sur ce bouton à côté de 经典泽 active ou désactive aussitôt le contrôle de l'ordinateur, sans nouvelle question. Tant qu'il est activé, 经典泽 regarde votre écran et utilise votre souris et votre clavier.",
+  hoverRiskLead: "Une fois ajouté, un clic sur ce bouton à côté de 泽宝 active ou désactive aussitôt le contrôle de l'ordinateur, sans nouvelle question. Tant qu'il est activé, 泽宝 regarde votre écran et utilise votre souris et votre clavier.",
   hoverRiskOk: "Ajouter le bouton",
 };

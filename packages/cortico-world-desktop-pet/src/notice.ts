@@ -1,5 +1,5 @@
 /**
- * What the embedding app has to tell 经典泽, as internal events of the desktop-pet World, and the alarms 经典泽
+ * What the embedding app has to tell 泽宝, as internal events of the desktop-pet World, and the alarms 泽宝
  * sets for itself. The World runs one `AppNotices` when the app lends it `DesktopPetAssembly.app`; without
  * that it has neither these events, the alarm tools nor the `alarms` panel.
  *
@@ -13,18 +13,18 @@
  * - Once, to an install from before the right-click menu showed the hover buttons alone, while its hover buttons
  *   are still the default ones: that the menu changed, where the actions it no longer lists are, and where
  *   hover buttons are picked. A new install is never told.
- * - When the person changes a setting 经典泽 shows or works by (what it calls them, 经典泽's dress, size,
+ * - When the person changes a setting 泽宝 shows or works by (what it calls them, 泽宝's dress, size,
  *   colours, walking, sounds, which touches wake it, what it may change itself, voice input, computer
  *   use), what changed, from what to what. A switch of
  *   figure or of a figure pack's pick is told by `desktop-pet.figure` (world.ts), which knows the body.
  *   Both write paths (the settings window's forms and a World's own `persist`) change the live
- *   config object, which is read every second; changes in a row reach 经典泽 as one event, after the
+ *   config object, which is read every second; changes in a row reach 泽宝 as one event, after the
  *   bus's debounce. Changes the introduction makes are not told: the introduction's record tells them.
- * - When the introduction ends, walked through or closed, its record: 经典泽's lines and the
- *   person's answers, with what is 经典泽's to settle with the person after it.
+ * - When the introduction ends, walked through or closed, its record: 泽宝's lines and the
+ *   person's answers, with what is 泽宝's to settle with the person after it.
  *
- * - Wake-ups 经典泽 sets for itself (`alarms.ts`): its tools, the event when one is due, and the `alarms`
- *   panel (`webui/alarms.ts`), which lists them and cancels one; a cancel there is told to 经典泽.
+ * - Wake-ups 泽宝 sets for itself (`alarms.ts`): its tools, the event when one is due, and the `alarms`
+ *   panel (`webui/alarms.ts`), which lists them and cancels one; a cancel there is told to 泽宝.
  *
  * Every event is in the World's model-text language, read when it is rendered.
  *
@@ -64,8 +64,8 @@ const LOOK_EVERY_MS = 1000;
 const NOTES_END: Record<ModelLanguage, RegExp> = { zh: /^## 下载/m, en: /^## Download/m };
 /** Where a letter is read on GitHub: the file at its version's tag. */
 const LETTER_URL = (version: string, file: string) => `https://github.com/Chinallmapi/jingdianze-companion/blob/v${version}/docs/releases/${file}`;
-/** 经典泽's manifest, for the names of its palettes and accessories. */
-const COO_MANIFEST = fileURLToPath(new URL('../web/coo/figure.json', import.meta.url));
+/** 泽宝's manifest, for the names of its palettes and accessories. */
+const FIGURE_MANIFEST = fileURLToPath(new URL('../web/jingdianze/figure.json', import.meta.url));
 
 /** What an embedding app lends the World for `AppNotices`. */
 export interface PetAppAssembly {
@@ -92,7 +92,7 @@ export interface NoticeOptions {
   timezone: string;
   /** The model-text language, read at each use. */
   language: () => ModelLanguage;
-  /** The pet page is connected, so 经典泽 can answer in its bubble. */
+  /** The pet page is connected, so 泽宝 can answer in its bubble. */
   petConnected: () => boolean;
 }
 
@@ -104,7 +104,7 @@ export interface GuideRecord {
   name: string | null;
   /** The last numbered step reached. */
   step: number;
-  /** 经典泽's lines and the person's answers, in order, as they were shown. */
+  /** 泽宝's lines and the person's answers, in order, as they were shown. */
   transcript: string[];
 }
 
@@ -165,16 +165,16 @@ export function releaseLetter(dir: string, from: string | null, to: string, lang
 }
 
 interface Labels {
-  /** id → Chinese name of 经典泽's palettes and its accessories (all slots). */
+  /** id → Chinese name of 泽宝's palettes and its accessories (all slots). */
   palettes: Record<string, string>;
   accessories: Record<string, string>;
 }
 
-/** Names as the dressing page shows them in Chinese, from 经典泽's manifest; ids stand in for any that fail to load. */
+/** Names as the dressing page shows them in Chinese, from 泽宝's manifest; ids stand in for any that fail to load. */
 function loadLabels(): Labels {
   const labels: Labels = { palettes: {}, accessories: {} };
   try {
-    const manifest = JSON.parse(readTextFile(COO_MANIFEST)) as {
+    const manifest = JSON.parse(readTextFile(FIGURE_MANIFEST)) as {
       axes: Array<{ id: string; options: Array<{ id: string; name: Record<string, string> }> }>;
     };
     for (const axis of manifest.axes) {
@@ -229,7 +229,7 @@ const listed = (table: Record<string, string>, none: string, join: string) => (v
   const ids = Array.isArray(v) ? v.map(String) : [];
   return ids.length ? ids.map((id) => table[id] ?? id).join(join) : none;
 };
-/** The items `selfAdjustCustom` lets 经典泽 change at once, by the names `pet_set` takes them under, or `none`. */
+/** The items `selfAdjustCustom` lets 泽宝 change at once, by the names `pet_set` takes them under, or `none`. */
 const directItems = (none: string, join: string) => (v: unknown) => {
   const map = v && typeof v === 'object' ? v as Record<string, unknown> : {};
   const on = SELF_KEYS.filter((k) => map[k] === true);
@@ -240,12 +240,12 @@ const label = (pick: (l: Labels) => Record<string, string>) => (v: unknown, l: L
 const zh = {
   settings: {
     user: { name: '你对对方的称呼' },
-    palette: { name: '经典泽 的配色', say: label((l) => l.palettes) },
-    head: { name: '经典泽 的头饰', say: label((l) => l.accessories) },
-    side: { name: '经典泽 的耳饰', say: label((l) => l.accessories) },
-    glasses: { name: '经典泽 的眼镜', say: label((l) => l.accessories) },
-    neck: { name: '经典泽 的颈饰', say: label((l) => l.accessories) },
-    colors: { name: '经典泽 配件的颜色', changedOnly: true },
+    palette: { name: '泽宝 的配色', say: label((l) => l.palettes) },
+    head: { name: '泽宝 的头饰', say: label((l) => l.accessories) },
+    side: { name: '泽宝 的耳饰', say: label((l) => l.accessories) },
+    glasses: { name: '泽宝 的眼镜', say: label((l) => l.accessories) },
+    neck: { name: '泽宝 的颈饰', say: label((l) => l.accessories) },
+    colors: { name: '泽宝 配件的颜色', changedOnly: true },
     scale: { name: '你在屏幕上的大小', say: (v) => `${v} 倍` },
     theme: { name: '黑白模式', say: named({ dark: '夜间(浅色身体)', light: '白天(深色身体)' }) },
     roam: { name: '你平时走动多少', say: named({ free: '常走动', calm: '多待着', off: '不乱动' }) },
@@ -299,7 +299,7 @@ const zh = {
   someone: '对方',
   guideFinished: (name: string) => `[启动引导] ${name}刚在你的气泡里走完了启动引导:定了你怎么称呼对方(「${name}」)、你平时活泼到什么程度、互动时你什么时候回应、用哪家模型服务,也看过了怎么语音输入、按钮和菜单在哪。`,
   guideClosed: (name: string, step: number) => `[启动引导] ${name}在第 ${step} 步关掉了启动引导,后面的步骤没有走。`,
-  guideRecord: '下面是引导里的对话。引导按程序写好的台词走,「经典泽:」那几行是程序替你说的:',
+  guideRecord: '下面是引导里的对话。引导按程序写好的台词走,「泽宝:」那几行是程序替你说的:',
   guideAfter: (name: string) => [
     `接下来可以和${name}商量你们之间的设定:你的性格和说话方式、你怎么称呼对方、对方想怎么叫你、希望你平时做什么不做什么。`,
     '- 你的人设是工作区里的 CONSTITUTION.md,每次开新 session 都放进你的系统前缀。商量出结果后你可以自己改它,下一次 session 生效。',
@@ -447,15 +447,15 @@ export class AppNotices {
   private timer: ReturnType<typeof setInterval> | null = null;
   private host: WorldHost | null = null;
   private labels: Labels = { palettes: {}, accessories: {} };
-  /** The settings as 经典泽 last heard them, and as the last look saw them. */
+  /** The settings as 泽宝 last heard them, and as the last look saw them. */
   private told: Look = {};
   private seen: Look = {};
   private wasGuiding = false;
-  /** The version 经典泽 is to hear about, until the pet page connects. */
+  /** The version 泽宝 is to hear about, until the pet page connects. */
   private update: { from: string | null; to: string } | null = null;
   /** The state file as read and as last written; `version` is null before the first one is told. */
   private state: { version: string | null; menuTold: boolean } = { version: null, menuTold: false };
-  /** 经典泽 is to hear that the right-click menu changed, until the pet page connects. */
+  /** 泽宝 is to hear that the right-click menu changed, until the pet page connects. */
   private menuNews = false;
 
   private readonly alarms: Alarms;
@@ -530,12 +530,12 @@ export class AppNotices {
     return null;
   }
 
-  /** The settings as they are now are 经典泽's own doing (`pet_set`): nothing to tell it. */
+  /** The settings as they are now are 泽宝's own doing (`pet_set`): nothing to tell it. */
   acceptCurrent(): void {
     this.told = this.seen = look(this.a.read);
   }
 
-  /** Hands 经典泽 the introduction's record, delivered at once (held, like everything, while there is no key). */
+  /** Hands 泽宝 the introduction's record, delivered at once (held, like everything, while there is no key). */
   guideEnded(end: GuideRecord): void {
     this.host?.pushDeferred({ type: NOTICE_EVENTS.guide, origin: 'internal', render: () => guideText(end, this.language) }, { trigger: 'flush' });
   }

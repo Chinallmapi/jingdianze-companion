@@ -5,7 +5,7 @@
 ## 当前第一版改了什么
 
 - 产品身份：`package.json` 的名称、`productName`、描述和作者改成 `jingdianze-companion` / `Jingdianze Companion`；`electron-builder.yml` 的 `appId`、安装包与快捷方式名跟着改
-- 默认角色名：`DISPLAY_NAME` 从 `Coo` 改为 `经典泽`
+- 默认角色名：`DISPLAY_NAME` 从 `Coo` 改为 `泽宝`
 - 默认形象：`DESKTOP_PET_DEFAULTS.skin.figure` 从 `coo` 改为内置形象包 `jingdianze`，`scheme` 为空
 - 新增内置形象包 `packages/cortico-world-desktop-pet/web/jingdianze/`：
   - `figure.js` 使用 Coopanion 自带的 kit 身体，手绘通过 SVG `<image>` 输出
@@ -17,12 +17,18 @@
 
 ## 当前仍是第一版原型
 
-- 产品元数据、11 种语言界面里的 `Coopanion` / `Coo` 文案、桌宠窗口标题、应用图标、数据目录名和发布地址已换成 `Jingdianze Companion` 与 `Chinallmapi/jingdianze-companion`；设置窗口保留了上游的 C 形动画字标（无障碍名称已更新），部分内部环境变量和代码注释仍保留上游名称
+- 产品元数据、11 种语言界面里的 `Coopanion` / `Coo` 文案、桌宠窗口标题、应用图标、数据目录名和发布地址已换成 `Jingdianze Companion` 与 `Chinallmapi/jingdianze-companion`；设置窗口字标已改为纯文字 Jingdianze，部分内部环境变量和代码注释仍保留上游名称
 - 自动更新默认关闭；`electron-builder.yml`、`app/main.cjs`、`app/updater.cjs` 和设置窗口的发布地址已指向 `Chinallmapi/jingdianze-companion`
 - 新形象是「静帧 + 48 帧待机循环 + kit 的外壳物理」，不是完整分件绑骨。用户提供的其余 WebM 动画目前只用了代表帧，后续可把工作、走路、睡觉等也扩成逐帧组
-- 已生成 Windows x64 **NSIS 安装包**（`dist/Jingdianze-Companion-Setup-0.2.30-jdz.1.exe`）和**便携版 zip**（`dist/Jingdianze-Companion-0.2.30-jdz.1-win-x64-portable.zip`）；两个产物都未做代码签名，Windows 可能显示未知发布者
+- 已生成 Windows x64 **NSIS 安装包**（`dist/Jingdianze-Companion-Setup-0.2.30-jdz.3.exe`）和**便携版 zip**（`dist/Jingdianze-Companion-0.2.30-jdz.3-win-x64-portable.zip`）；两个产物都未做代码签名，Windows 可能显示未知发布者
 - 公开源码仓库：<https://github.com/Chinallmapi/jingdianze-companion>；`vendor/cortico` 是子模块，克隆时执行 `git submodule update --init`
 - 美术素材由用户提供。代码按 AGPL-3.0-or-later；这些素材是否随源码一并公开、以什么许可公开，发布前要由用户决定
+
+## 0.2.30-jdz.3 启动修复
+
+- 修复 `jdz.2` 打包时把桌宠前端仍依赖的通用外观工具 `web/coo/coo.js` 一并排除、导致桌宠窗口一直停在「启动中」、装扮预览空白的问题
+- `notice.ts` 的设置名称表改为读取实际随包发布的经典泽 manifest
+- 桌宠默认自称改为「泽宝」，并同步人设、系统提示词、引导和界面文案；形象名仍是「经典泽」
 
 ## 0.2.30-jdz.2 粉丝体验清理
 

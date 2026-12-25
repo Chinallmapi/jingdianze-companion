@@ -1,5 +1,5 @@
 <!-- Owner: app/main.cjs, core/companion.ts, console/index.ts. -->
-> **This is PJang's AGPL fork, "Jingdianze Companion," based on Coopanion v0.2.30.** The default pet figure is the user-provided 经典泽 original art and the default bot name is 经典泽; anonymous telemetry and auto-update are off by default. The code stays under AGPL-3.0-or-later; see [FORK.md](FORK.md) for the changes and open work. The upstream feature documentation below still applies apart from these changes.
+> **This is PJang's AGPL fork, "Jingdianze Companion," based on Coopanion v0.2.30.** The default pet figure is the user-provided 经典泽 original art and the pet calls itself 泽宝 by default; anonymous telemetry and auto-update are off by default. The code stays under AGPL-3.0-or-later; see [FORK.md](FORK.md) for the changes and open work. The upstream feature documentation below still applies apart from these changes.
 
 <p align="center">
   <picture>

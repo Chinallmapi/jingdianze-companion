@@ -297,7 +297,7 @@ export const en: typeof zh = {
   obWorlds: 'Next, enable and configure the external environments your bot reaches (Jingdianze Companion Worlds). Console chat alone is a fine start.',
   obWorldsState: (labels: readonly string[]) =>
     `Currently ${labels.length} external environment${labels.length === 1 ? '' : 's'} enabled: ${labels.join(', ')}`,
-  obPrompts: 'Finally, the system prompt is edited here: who 经典泽 is, how 经典泽 behaves and talks.',
+  obPrompts: 'Finally, the system prompt is edited here: who 泽宝 is, how 泽宝 behaves and talks.',
   obReady: 'Ready to go!',
   obGoConfigure: 'Configure',
   obGoEdit: 'Edit',

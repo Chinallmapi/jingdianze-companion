@@ -6,9 +6,9 @@ module.exports = {
   trayOpenSettings: '設定を開く',
   trayShowPet: "ペットを表示",
   trayHidePet: "ペットを隠す",
-  trayClickThroughOn: "クリックを 经典泽 の下に通す",
-  trayClickThroughOff: "クリックを 经典泽 で受け取る",
-  trayClickThroughTip: 'Jingdianze Companion（クリックが 经典泽 を通り抜けます）',
+  trayClickThroughOn: "クリックを 泽宝 の下に通す",
+  trayClickThroughOff: "クリックを 泽宝 で受け取る",
+  trayClickThroughTip: 'Jingdianze Companion（クリックが 泽宝 を通り抜けます）',
   trayRestart: '再起動',
   trayQuit: '終了',
 

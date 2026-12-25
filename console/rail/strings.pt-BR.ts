@@ -27,8 +27,8 @@ export const S: Partial<typeof en> = {
   renameTitle: 'Clique para renomear',
   renameFailed: (msg: string) => `Nome de exibição não salvo: ${msg}`,
   // avatar.ts
-  changeAvatar: 'Trocar o avatar do 经典泽',
-  uploadAvatar: 'Enviar e recortar o avatar do 经典泽',
+  changeAvatar: 'Trocar o avatar do 泽宝',
+  uploadAvatar: 'Enviar e recortar o avatar do 泽宝',
   unreadable: 'Não foi possível ler esta imagem',
   cropPreview: 'Prévia do recorte do avatar',
   zoomAria: 'Zoom do avatar',

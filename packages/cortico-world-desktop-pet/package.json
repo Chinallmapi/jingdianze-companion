@@ -59,7 +59,8 @@
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "CHANGELOG.md",
-    "describe.json"
+    "describe.json",
+    "web/coo/coo.js"
   ],
   "scripts": {
     "build": "node scripts/build-webui.mjs",

@@ -15,7 +15,7 @@ const word = { id: 'beep', kind: 'motion', names: { zh: ['哔'] }, about: { zh: 
 const base = { manifest: 2, api: 2, id: 'robot', name: { zh: '机器人' }, about: { zh: '一个机器人' }, entry: 'figure.js', export: 'createBody', axes: [], presets: [], vocab: [word] };
 
 describe('figure packs', () => {
-  it('ships only the 经典泽 pack', () => {
+  it('ships only the 泽宝 pack', () => {
     const { packs, problems } = figurePacks([]);
     expect(problems).toEqual([]);
     expect(packs.map((p) => p.id)).toEqual(['jingdianze']);

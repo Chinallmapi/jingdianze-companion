@@ -1,19 +1,19 @@
 /**
- * The introduction. On the first start 经典泽 sets things up with the person right where it lives,
+ * The introduction. On the first start 泽宝 sets things up with the person right where it lives,
  * at the bottom of the screen, one step at a time in its bubble (the desktop-pet World's
  * `dialog`); no window opens:
  *
- * 0. the app language: 经典泽 calls out in no language, each card says hello in a language over its name, and the
+ * 0. the app language: 泽宝 calls out in no language, each card says hello in a language over its name, and the
  *    language in force is picked (the system's on a first start); the rest speaks the one picked;
  * 1. hello, what to call the person (the desktop-pet World's `user`), and where they heard of
  *    Jingdianze Companion (for the usage statistics; one of the buttons skips it);
- * 2. who 经典泽 is, while its self-description is still one the app ships (the bot package's PERSONAS, the whale's on the
- *    GitHub build only): each card dresses 经典泽 in its colours while it is picked and has 经典泽 say a line in that
+ * 2. who 泽宝 is, while its self-description is still one the app ships (the bot package's PERSONAS, the whale's on the
+ *    GitHub build only): each card dresses 泽宝 in its colours while it is picked and has 泽宝 say a line in that
  *    voice; the pick becomes the self-description (the prefix is reloaded) and the look, which the dressing page changes later;
- * 3. how lively to be (`roam`): while the cards are up 经典泽 shows each one, standing still,
+ * 3. how lively to be (`roam`): while the cards are up 泽宝 shows each one, standing still,
  *    strolling, or running back and forth;
  * 4. the response mode (`touch.wakeOn`): quiet, default or eager, each card with a line on what it does;
- * 5. the model service (the services 经典泽 Pet Provider offers, in the order for the app's language,
+ * 5. the model service (the services 泽宝 Pet Provider offers, in the order for the app's language,
  *    each card with its logo; the services that take mainland China accounts only behind a "more"
  *    card outside Chinese), the model (the service's cheap default that reads images, or any name
  *    typed in) and the key, saved, tested and made active through the WebUI endpoint routes,
@@ -22,7 +22,7 @@
  * 6. voice input: the speech model of the engine in force (FunASR or Whisper, by the app language)
  *    is downloaded with one click when it is missing, then how to talk, with the talk key as a key cap;
  * 7. the hover buttons, picked on cards (up to the World's MAX_HOVER_BUTTONS): the right-click menu shows the same ones
- *    and the run controls; that 经典泽's persona is in the settings window's
+ *    and the run controls; that 泽宝's persona is in the settings window's
  *    「系统提示词」 page, and where settings live.
  *
  * However it ends, walked through or closed, it calls `onEnd` with the record of what was said in
@@ -32,7 +32,7 @@
  * downloaded meanwhile is shown as there and not downloaded again. The console's 「使用向导」 runs it
  * again (the World's `pet.guide` panel method). Once it has run, a missing key is asked for in the
  * bubble from time to time (`askForKey`), with the key box right there, and each time the person
- * talks to 经典泽 without one, 经典泽 asks whether to connect a model now.
+ * talks to 泽宝 without one, 泽宝 asks whether to connect a model now.
  */
 import { existsSync, writeFileSync } from 'node:fs';
 import { LANGUAGES, LANGUAGE_NAMES, type Language } from 'cortico/core/language.ts';
@@ -59,10 +59,10 @@ const ACTION_ICONS: Record<PetAction, string> = { chat: 'chat', voice: 'mic', ro
  * desktop-pet World's) as its placeholder.
  */
 const OLD_DEFAULT_USER = '伙伴';
-/** How 经典泽 moves while each liveliness card is picked. */
+/** How 泽宝 moves while each liveliness card is picked. */
 const MOTIONS = { off: 'still', calm: 'walk', free: 'run' } as const;
 /**
- * How each persona's card shows it: what 经典泽 does when it is picked and the look it wears, 经典泽 in a palette of its
+ * How each persona's card shows it: what 泽宝 does when it is picked and the look it wears, 泽宝 in a palette of its
  * own (the four after Cultist Simulator's principles are named for them on the dressing page) or the whale.
  */
 const PERSONA_LOOKS: Record<PersonaId, { act: string; skin: { figure: string; palette?: string } }> = {
@@ -78,10 +78,10 @@ const trimEnd = (text: string) => text.replace(/[\s.!?。．！？]+$/, '');
 /** Steps, for the dots at the top of the bubble: the language page (step 0) and the seven numbered ones. */
 const STEPS = 8;
 /**
- * The language page's words: 经典泽's call in no language, before any line in the language picked, and a check
+ * The language page's words: 泽宝's call in no language, before any line in the language picked, and a check
  * button. Not in core/i18n, since they never follow the app language.
  */
-const LANGUAGE_PAGE = { ask: '经典泽! 经典泽...?', ok: '✓' };
+const LANGUAGE_PAGE = { ask: '泽宝! 泽宝...?', ok: '✓' };
 /** Each language's card says hello in it. */
 const GREETINGS: Readonly<Record<Language, string>> = {
   zh: '你好！', 'zh-Hant': '哈囉！', en: 'Hello!', ja: 'こんにちは！', ko: '안녕하세요!', fr: 'Bonjour !',
@@ -117,7 +117,7 @@ export interface GuideDeps {
   track?: (type: string, fields: Record<string, unknown>) => void;
   /** The app's language: the lines, the order and names of the model services, and which of a service's platforms a new endpoint is on. Read at each step. */
   language: () => Language;
-  /** 经典泽's workspace, where the persona picked is written. */
+  /** 泽宝's workspace, where the persona picked is written. */
   workspace: string;
   /** The whale's persona is offered (the GitHub build). */
   whale: boolean;
@@ -132,7 +132,7 @@ export interface GuideEnd {
   name: string | null;
   /** The last numbered step reached. */
   step: number;
-  /** 经典泽's lines and the person's answers, in order, as they were shown. */
+  /** 泽宝's lines and the person's answers, in order, as they were shown. */
   transcript: string[];
 }
 
@@ -141,11 +141,11 @@ class Closed extends Error {}
 
 /** The record's own words, in the model-text language; the lines and answers in it are as the bubble showed them. */
 const RECORD_TEXT = {
-  zh: { coo: (text: string) => `经典泽:${text}`, person: (text: string) => `对方:${text}`, closed: '(对方点了关闭,引导到这里结束)', back: '(对方点了上一步)', key: '(填了 API Key)' },
-  en: { coo: (text: string) => `经典泽: ${text}`, person: (text: string) => `Person: ${text}`, closed: '(the person closed it here, which ended the introduction)', back: '(the person went back a step)', key: '(an API Key was entered)' },
+  zh: { coo: (text: string) => `泽宝:${text}`, person: (text: string) => `对方:${text}`, closed: '(对方点了关闭,引导到这里结束)', back: '(对方点了上一步)', key: '(填了 API Key)' },
+  en: { coo: (text: string) => `泽宝: ${text}`, person: (text: string) => `Person: ${text}`, closed: '(the person closed it here, which ended the introduction)', back: '(the person went back a step)', key: '(an API Key was entered)' },
 } satisfies Record<ModelLanguage, unknown>;
 
-/** One step for the record: 经典泽's line and, when the step asked something, the answer. */
+/** One step for the record: 泽宝's line and, when the step asked something, the answer. */
 export function noteStep(d: PetDialog, a: PetDialogAnswer, language: ModelLanguage = 'zh'): string[] {
   const r = RECORD_TEXT[language];
   const lines = [r.coo(d.text)];
@@ -373,7 +373,7 @@ export async function runGuide(deps: GuideDeps): Promise<void> {
     });
   };
   try {
-    // a moment for 经典泽 to land after the window opens
+    // a moment for 泽宝 to land after the window opens
     while (!t.connected()) await sleep(POLL_MS);
     await sleep(1800);
     /** The language picked on the language page, which holds to the introduction's end, and its lines. */
@@ -417,7 +417,7 @@ export async function runGuide(deps: GuideDeps): Promise<void> {
       },
 
       // 1 hello, a name, and where they heard of Jingdianze Companion
-      async (back) => answered(await step(1, 'hello', { text: S.hello, marks: ['经典泽'], actions: ['happy', 'hop'], back, input: { kind: 'buttons', options: [{ label: S.helloReply, primary: true }] } })),
+      async (back) => answered(await step(1, 'hello', { text: S.hello, marks: ['泽宝'], actions: ['happy', 'hop'], back, input: { kind: 'buttons', options: [{ label: S.helloReply, primary: true }] } })),
       async (back) => {
         const saved = typeof values[USER_KEY] === 'string' ? values[USER_KEY] as string : '';
         const defaultName = petText(language).defaultUser;
@@ -444,7 +444,7 @@ export async function runGuide(deps: GuideDeps): Promise<void> {
         return 'answered';
       },
 
-      // 2 who 经典泽 is, while its self-description is still one the app ships: each card dresses 经典泽 in its colours and
+      // 2 who 泽宝 is, while its self-description is still one the app ships: each card dresses 泽宝 in its colours and
       // has it say a line in that persona's voice; the pick becomes the self-description and the look
       async (back) => {
         const shipped = personaOf(deps.workspace);
@@ -454,7 +454,7 @@ export async function runGuide(deps: GuideDeps): Promise<void> {
           text: S.askPersona, actions: ['thinking'], back,
           input: {
             kind: 'choices', list: true, confirm: S.roamOk, value: Math.max(0, ids.indexOf(shipped)),
-            options: ids.map((id) => ({ label: '经典泽', line: S.helloReply, icon: `persona_${id}`, actions: [PERSONA_LOOKS[id].act], skin: PERSONA_LOOKS[id].skin })),
+            options: ids.map((id) => ({ label: '泽宝', line: S.helloReply, icon: `persona_${id}`, actions: [PERSONA_LOOKS[id].act], skin: PERSONA_LOOKS[id].skin })),
             hint: { text: S.dressHint.text, mark: S.dressHint.dress, icon: 'shirt' },
           },
         });
@@ -626,7 +626,7 @@ const KEY_POLL_MS = 2000;
 /**
  * While no key is set, the pet asks for it in its bubble, with the key box right there, a while
  * after each ask; the first ask comes `firstAfterMs` after the call. Each time the person talks to
- * 经典泽 (what they said waits, undelivered, for the key), 经典泽 first says no model is connected and
+ * 泽宝 (what they said waits, undelivered, for the key), 泽宝 first says no model is connected and
  * asks whether to connect one now.
  */
 export async function askForKey(deps: Pick<GuideDeps, 'pet' | 'console' | 'track' | 'language'>, keySet: () => boolean, talked: () => boolean, firstAfterMs: number): Promise<void> {

@@ -2,9 +2,9 @@ import type { en } from './strings.ts';
 
 export const S: Partial<typeof en> = {
   title: 'Uso do computador',
-  enabled: 'Deixar 经典泽 usar este computador',
+  enabled: 'Deixar 泽宝 usar este computador',
   control: 'Permitir o mouse e o teclado',
-  controlHint: 'Desligado, 经典泽 só pode olhar a tela.',
+  controlHint: 'Desligado, 泽宝 só pode olhar a tela.',
   permission: 'Quando perguntar a você',
   levels: { 'ask-each-turn': 'Todo turno', 'ask-before-acting': 'Antes de agir', 'ask-once': 'Uma vez', 'never-ask': 'Nunca' },
   levelHints: {
@@ -20,14 +20,14 @@ export const S: Partial<typeof en> = {
   saveFailed: (why: string) => `Não foi salvo: ${why}`,
   enabledLabel: 'Usar o computador',
   controlLabel: 'Mouse e teclado',
-  riskTitle: 'Deixar o 经典泽 usar este computador?',
-  riskLead: 'Ao ativar, o 经典泽 vai observar sua tela e usar seu mouse e teclado. ',
+  riskTitle: 'Deixar o 泽宝 usar este computador?',
+  riskLead: 'Ao ativar, o 泽宝 vai observar sua tela e usar seu mouse e teclado. ',
   riskDanger: 'Isso pode ser muito perigoso',
   riskAfter: '; confirme que você entende o seguinte:',
-  risks: ['As capturas de tela (que podem mostrar conteúdo privado, como conversas) são enviadas ao serviço de modelo que você usa', 'O 经典泽 pode clicar no lugar errado, digitar errado ou acabar na janela errada. Garanta sempre que você consegue acompanhar e interromper o 经典泽 a qualquer momento.', 'Não entregue ao 经典泽 pagamentos, senhas nem nada que envolva informações sensíveis, ações no mundo real ou que não possa ser desfeito.'],
-  riskNote: 'O 经典泽 para sozinho quando você usa o mouse ou o teclado. Você pode desativar esta função a qualquer momento.',
+  risks: ['As capturas de tela (que podem mostrar conteúdo privado, como conversas) são enviadas ao serviço de modelo que você usa', 'O 泽宝 pode clicar no lugar errado, digitar errado ou acabar na janela errada. Garanta sempre que você consegue acompanhar e interromper o 泽宝 a qualquer momento.', 'Não entregue ao 泽宝 pagamentos, senhas nem nada que envolva informações sensíveis, ações no mundo real ou que não possa ser desfeito.'],
+  riskNote: 'O 泽宝 para sozinho quando você usa o mouse ou o teclado. Você pode desativar esta função a qualquer momento.',
   riskOk: 'Ativar',
   hoverRiskTitle: "Adicionar o uso do computador aos botões ao passar o mouse?",
-  hoverRiskLead: "Depois de adicionado, um clique neste botão ao lado do 经典泽 liga ou desliga o uso do computador na hora, sem perguntar de novo. Enquanto está ligado, o 经典泽 vê sua tela e usa seu mouse e teclado.",
+  hoverRiskLead: "Depois de adicionado, um clique neste botão ao lado do 泽宝 liga ou desliga o uso do computador na hora, sem perguntar de novo. Enquanto está ligado, o 泽宝 vê sua tela e usa seu mouse e teclado.",
   hoverRiskOk: "Adicionar botão",
 };

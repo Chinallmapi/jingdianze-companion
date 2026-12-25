@@ -141,7 +141,7 @@ export const S: Partial<typeof en> = {
   obWorlds: 'Aktiviere und konfiguriere als Nächstes die externen Umgebungen, die dein Bot erreicht (Jingdianze Companion-Worlds). Nur mit dem Konsolen-Chat zu beginnen, ist auch in Ordnung.',
   obWorldsState: (labels: readonly string[]) =>
     `Derzeit ${labels.length === 1 ? 'ist 1 externe Umgebung' : `sind ${labels.length} externe Umgebungen`} aktiviert: ${labels.join(', ')}`,
-  obPrompts: 'Zum Schluss bearbeitest du hier den System-Prompt: wer 经典泽 ist, wie 经典泽 sich verhält und spricht.',
+  obPrompts: 'Zum Schluss bearbeitest du hier den System-Prompt: wer 泽宝 ist, wie 泽宝 sich verhält und spricht.',
   obReady: 'Alles bereit!',
   obGoConfigure: 'Konfigurieren',
   obGoEdit: 'Bearbeiten',

@@ -156,7 +156,7 @@ const rates = { frameRate: RESTING_FPS, lockFrameRate: false };
 /** Until when (performance.now(), ms) the preview draws at the moving rate though the body stands: a switch is under way. */
 let smoothUntil = -Infinity;
 const smoothFor = (ms) => { smoothUntil = Math.max(smoothUntil, performance.now() + ms); };
-// a pack that will not load or breaks previews falls back to 经典泽, as on the desktop
+// a pack that will not load or breaks previews falls back to 泽宝, as on the desktop
 function previewFailed(id, err) {
   console.error(err);
   if (id !== 'jingdianze' && wanted === id) void showFigure({ ...skin, figure: 'jingdianze', scheme: '' });
@@ -416,7 +416,7 @@ const lookId = () => Date.now().toString(36) + Math.random().toString(36).slice(
 /** A new look's name: the pack and its preset, or Coo and its palette. */
 function lookName(s) {
   const pack = s.figure && s.figure !== 'coo' ? packs.find((p) => p.id === s.figure) : null;
-  if (!pack) return `经典泽 · ${cooName('palette', s.palette)}`;
+  if (!pack) return `泽宝 · ${cooName('palette', s.palette)}`;
   const preset = pack.presets.find((p) => p.id === s.scheme);
   return preset ? `${nameOf(pack.name)} · ${nameOf(preset.name)}` : nameOf(pack.name);
 }

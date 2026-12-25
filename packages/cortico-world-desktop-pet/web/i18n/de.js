@@ -151,7 +151,7 @@ export default {
   // the dressing page: uninstalling figure packs
   'remove.label': '{name} deinstallieren',
   'remove.title': '{name} deinstallieren?',
-  'remove.lead': 'Die Dateien des Pakets werden gelöscht; importiere es erneut, um es zu verwenden. Ist das Paket gerade in Gebrauch, wechselt das Haustier zurück zu 经典泽.',
+  'remove.lead': 'Die Dateien des Pakets werden gelöscht; importiere es erneut, um es zu verwenden. Ist das Paket gerade in Gebrauch, wechselt das Haustier zurück zu 泽宝.',
   'remove.go': 'Deinstallieren',
   'remove.failed': 'Deinstallation fehlgeschlagen',
   'remove.done': 'Deinstalliert: {name}',

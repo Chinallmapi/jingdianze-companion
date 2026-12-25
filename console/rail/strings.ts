@@ -36,8 +36,8 @@ const zh = {
   renameTitle: '点击重新命名',
   renameFailed: (msg: string) => `展示名没保存成：${msg}`,
   // avatar.ts
-  changeAvatar: '更换 经典泽 的头像',
-  uploadAvatar: '上传并裁剪 经典泽 的头像',
+  changeAvatar: '更换 泽宝 的头像',
+  uploadAvatar: '上传并裁剪 泽宝 的头像',
   unreadable: '无法读取这张图片',
   cropPreview: '头像裁剪预览',
   zoomAria: '头像缩放',
@@ -76,8 +76,8 @@ export const en: typeof zh = {
   renameTitle: 'Click to rename',
   renameFailed: (msg: string) => `Display name not saved: ${msg}`,
   // avatar.ts
-  changeAvatar: "Change 经典泽's avatar",
-  uploadAvatar: "Upload and crop 经典泽's avatar",
+  changeAvatar: "Change 泽宝's avatar",
+  uploadAvatar: "Upload and crop 泽宝's avatar",
   unreadable: 'Could not read this image',
   cropPreview: 'Avatar crop preview',
   zoomAria: 'Avatar zoom',

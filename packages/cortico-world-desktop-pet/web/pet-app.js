@@ -316,7 +316,7 @@ function reportFigure(id, ok, reason, scheme, known) {
 function bodyFailed(id, err) {
   console.error(err);
   reportFigure(id, false, String(err?.message ?? err));
-  // 经典泽 stands in; when 经典泽 itself will not run there is nothing left to show
+  // 泽宝 stands in; when 泽宝 itself will not run there is nothing left to show
   if (id !== 'jingdianze' && wanted === id) showFigure({ ...skin, figure: 'jingdianze', scheme: '' }).catch((e) => console.error(e));
 }
 /** Where the first body stands: the spot the World remembered (`restorePosition`), facing the middle of the screen; `firstY` for a body off the floor. */
@@ -1482,7 +1482,7 @@ function openInput() {
     if (!files.length) return;
     e.preventDefault();
     if (it.images.length + it.pending + files.length > BOX_IMAGES) { say(t('bubble.tooManyImages', { max: BOX_IMAGES })); return; }
-    say(prefs.bot?.imagesSeen === false ? t('bubble.imagesUnseen', { bot: prefs.bot.name || '经典泽' }) : '');
+    say(prefs.bot?.imagesSeen === false ? t('bubble.imagesUnseen', { bot: prefs.bot.name || '泽宝' }) : '');
     for (const file of files) {
       // the order is the paste's, though a big picture takes longer to fit
       const order = ++it.pasted;

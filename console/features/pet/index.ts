@@ -65,7 +65,7 @@ const LANGUAGE_OPTIONS = '/api/config/options/coopanion.language';
 /** The bot's name: a key of Core's own group; cleared, it is Coopanion's default (DISPLAY_NAME in packages/cortico-bot-coo). */
 const NAME_GROUP = 'core';
 const NAME_KEY = 'displayName';
-const DEFAULT_NAME = '经典泽';
+const DEFAULT_NAME = '泽宝';
 /** The pet panel's page: its `state` gives the default name for the person in the app language and the two rows below. */
 const PET_PAGE = 'world:desktop-pet';
 const K = 'worlds.desktop-pet';

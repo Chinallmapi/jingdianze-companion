@@ -12,9 +12,9 @@ module.exports = {
   trayOpenSettings: 'Открыть настройки',
   trayShowPet: "Показать питомца",
   trayHidePet: "Скрыть питомца",
-  trayClickThroughOn: "Пропускать клики сквозь 经典泽",
-  trayClickThroughOff: "Не пропускать клики сквозь 经典泽",
-  trayClickThroughTip: 'Jingdianze Companion (клики проходят сквозь 经典泽)',
+  trayClickThroughOn: "Пропускать клики сквозь 泽宝",
+  trayClickThroughOff: "Не пропускать клики сквозь 泽宝",
+  trayClickThroughTip: 'Jingdianze Companion (клики проходят сквозь 泽宝)',
   trayRestart: 'Перезапустить',
   trayQuit: 'Выйти',
 

@@ -1222,20 +1222,20 @@ describe('World library and catalog', () => {
     expect(calls.some(call => call.url === '/api/worlds/activation')).toBe(false);
     answer(false); await flush();
     expect(calls.some(call => call.url === '/api/worlds/activation')).toBe(false);
-    root.querySelector('[aria-label="对 经典泽 隐藏"]').click(); await flush();
+    root.querySelector('[aria-label="对 泽宝 隐藏"]').click(); await flush();
     // Hiding asks first; cancelling leaves the World as it was.
-    expect(document.querySelector('.modal').textContent).toContain('对 经典泽 隐藏');
+    expect(document.querySelector('.modal').textContent).toContain('对 泽宝 隐藏');
     expect(calls.some(call => call.url === '/api/worlds/visibility')).toBe(false);
     answer(false); await flush();
     expect(calls.some(call => call.url === '/api/worlds/visibility')).toBe(false);
-    root.querySelector('[aria-label="对 经典泽 隐藏"]').click(); await flush();
+    root.querySelector('[aria-label="对 泽宝 隐藏"]').click(); await flush();
     answer(true); await flush();
     expect(calls.find(call => call.url === '/api/worlds/visibility').body).toEqual({ id: 'alpha', visible: false });
     expect(root.querySelector('.world-list-feedback').textContent).toBe('');
   });
   it('applies a confirmed visibility change to the current conversation without asking again', async () => {
     const { root } = await openWorlds({ driftedWorlds: ['alpha'] }, { worlds: true, worldVisibility: true });
-    root.querySelector('[aria-label="对 经典泽 隐藏"]').click(); await flush(100);
+    root.querySelector('[aria-label="对 泽宝 隐藏"]').click(); await flush(100);
     expect(calls.some(call => call.url === '/api/session/reload-prefix')).toBe(false);
     answer(true); await flush(100);
     expect(calls.some(call => call.url === '/api/session/reload-prefix')).toBe(true);

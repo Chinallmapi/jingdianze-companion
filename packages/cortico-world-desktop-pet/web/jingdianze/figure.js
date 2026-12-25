@@ -1,4 +1,4 @@
-/** 经典泽 figure pack: a still frame for reactions and the 待机呼吸休闲 loop for idle. */
+/** 泽宝 figure pack: a still frame for reactions and the 待机呼吸休闲 loop for idle. */
 export async function createJingdianzeBody(base, { model, kit, loadImage, asset, host }) {
   const idle = Array.from({ length: model.idleFrames }, (_, i) => asset('art/idle/' + String(i).padStart(3, '0') + '.png'));
   const still = { happy: 'happy', wink: 'happy', love: 'happy', shy: 'shy', surprised: 'look', angry: 'angry', sad: 'shy', sleepy: 'sleep', thinking: 'thinking', smug: 'thinking', pout: 'angry', worried: 'shy', determined: 'working', flustered: 'angry', scared: 'look', excited: 'happy', cry: 'angry', confused: 'look', dragged: 'dragged', sleep: 'sleep', waking: '__idle', squeeze: '__idle', listening: 'look', content: 'sleep', run: 'walk', working: 'working', whisper: 'whisper' };

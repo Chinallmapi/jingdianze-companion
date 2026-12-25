@@ -11,10 +11,10 @@ const en: CoreText = {
   /** Jingdianze Companion's own settings, on the Habits page and in the advanced settings. */
   settings: {
     autoUpdate: { title: "Automatic updates", description: "Download updates automatically and install them when you quit. Turning this off stops checks and downloads immediately and prevents downloaded updates from installing automatically." },
-    language: { title: 'Language', description: 'The interface and 经典泽 use this language. Takes effect at once.' },
+    language: { title: 'Language', description: 'The interface and 泽宝 use this language. Takes effect at once.' },
     telemetry: { title: 'Anonymous usage statistics', description: 'Sends usage counts and settings, never conversations, to help improve Jingdianze Companion. The fields are listed in docs/TELEMETRY.md.' },
     contextRing: { title: 'Context ring', description: "Shows a ring in the Chat page's input box with how far the conversation is from being tidied up." },
-    roundsSoft: { title: 'Wrap-up reminder', suffix: 'requests', description: 'After this many model requests in one wake-up, 经典泽 is reminded to finish the current task and end the turn.' },
+    roundsSoft: { title: 'Wrap-up reminder', suffix: 'requests', description: 'After this many model requests in one wake-up, 泽宝 is reminded to finish the current task and end the turn.' },
     roundsHard: { title: 'Requests per wake-up', suffix: 'requests', description: 'The most model requests in one wake-up; the turn ends when it is reached.' },
   },
 
@@ -43,7 +43,7 @@ const en: CoreText = {
   /** The power button in the pet menu's header. */
   quit: 'Quit app',
 
-  /** The status bubble: the tool 经典泽 is using. */
+  /** The status bubble: the tool 泽宝 is using. */
   status: {
     read: 'Reading', browse: 'Browsing', memory: 'memory', find: 'Looking for', search: 'Searching', write: 'Writing', edit: 'Editing', append: 'Adding to',
     delete: 'Deleting', moveFile: 'Moving', save: 'Saving', screen: 'Looking at the screen', windows: 'Looking at the open windows', rightClick: 'Right-clicking', doubleClick: 'Double-clicking', click: 'Clicking',
@@ -60,19 +60,19 @@ const en: CoreText = {
     note: (figure: string, preset: string) => `Put on when the pet changes to ${figure}'s "${preset}"`,
   },
 
-  /** The introduction: what 经典泽 says in its bubble, step by step, on the first start. */
+  /** The introduction: what 泽宝 says in its bubble, step by step, on the first start. */
   guide: {
     /** Answers to "Where did you hear about me?" and the ids the statistics report (docs/TELEMETRY.md); the last one skips. */
     sources: [['Steam', 'steam'], ['YouTube', 'youtube'], ['Reddit', 'reddit'], ['X', 'x'], ['Instagram', 'instagram'], ['TikTok', 'tiktok'], ['GitHub', 'github'], ['A friend', 'friend'], ['Somewhere else', 'other'], ['I\'d rather not say', 'skip']],
-    hello: 'Hi! I\'m 经典泽, and I live along the bottom of your screen now.',
-    helloReply: 'Hi, 经典泽!',
+    hello: 'Hi! I\'m 泽宝, and I live along the bottom of your screen now.',
+    helloReply: 'Hi, 泽宝!',
     askName: 'What should I call you?',
     nameSend: 'Call me that',
     gotName: (name: string) => `${name}, got it!`,
     askSource: 'Where did you hear about me?',
     sourceThanks: 'Oh, I see.',
     askPersona: 'What do you think I should be...',
-    /** The persona cards: the words on each, and what 经典泽 says when it is picked. */
+    /** The persona cards: the words on each, and what 泽宝 says when it is picked. */
     personas: {
       coo: { label: 'Small and curious', line: "What's that? Let me take a peek." },
       grail: { label: 'Clingy and greedy', line: 'What are you eating? Share a bite with me.' },
@@ -84,7 +84,7 @@ const en: CoreText = {
     /** The line beside the confirm button; `dress` is the dressing page's name in the settings window, drawn after its icon. */
     dressHint: { text: 'Change the colours in Dress up', dress: 'Dress up' },
     askRoam: 'Should I keep quiet or be lively most of the time? Click one to see what I\'d do.',
-    /** Three cards: the name, how lively, and what 经典泽 says when it is picked. */
+    /** Three cards: the name, how lively, and what 泽宝 says when it is picked. */
     roam: {
       off: { label: 'Stay put', level: 'Low', line: 'Then I\'ll stand still and move when you call me.' },
       calm: { label: 'Now and then', level: 'Medium', line: 'I\'ll take a stroll now and then and stay put most of the time.' },

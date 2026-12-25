@@ -9,10 +9,10 @@ module.exports = {
   trayOpenSettings: 'Open settings',
   trayShowPet: "Show pet",
   trayHidePet: "Hide pet",
-  trayClickThroughOn: "Let clicks pass through 经典泽",
-  trayClickThroughOff: "Stop clicks passing through 经典泽",
-  /** The tray icon's tooltip while clicks pass through 经典泽 */
-  trayClickThroughTip: 'Jingdianze Companion (clicks pass through 经典泽)',
+  trayClickThroughOn: "Let clicks pass through 泽宝",
+  trayClickThroughOff: "Stop clicks passing through 泽宝",
+  /** The tray icon's tooltip while clicks pass through 泽宝 */
+  trayClickThroughTip: 'Jingdianze Companion (clicks pass through 泽宝)',
   trayRestart: 'Restart',
   trayQuit: 'Quit',
 

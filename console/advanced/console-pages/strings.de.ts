@@ -22,7 +22,7 @@ export const S: Partial<typeof en> = {
   promptsTab: 'Prompt-Vorlagen',
   storageTab: 'Daten löschen',
   toolsTab: 'Tool-Tabelle',
-  memoryDesc: 'Die Gedächtnisdateien, die 经典泽 selbst schreibt, und der Verlauf jeder Änderung.',
+  memoryDesc: 'Die Gedächtnisdateien, die 泽宝 selbst schreibt, und der Verlauf jeder Änderung.',
   memoryTitle: 'Gedächtnis',
   personaTitle: 'Persona',
   reloadTitle: 'Systempräfix neu laden?',

@@ -22,7 +22,7 @@ export const S: Partial<typeof en> = {
   promptsTab: 'Modelos de prompt',
   storageTab: 'Limpar dados',
   toolsTab: 'Ferramentas',
-  memoryDesc: 'Os arquivos de memória que o 经典泽 escreve sozinho e o registro de cada alteração.',
+  memoryDesc: 'Os arquivos de memória que o 泽宝 escreve sozinho e o registro de cada alteração.',
   memoryTitle: 'Memória',
   personaTitle: 'Persona',
   reloadTitle: 'Recarregar o prefixo de sistema?',

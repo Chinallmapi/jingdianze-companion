@@ -90,7 +90,7 @@ describe('the introduction asks who Coo is', () => {
     const { run, shown, workspace, dressed, posted } = setup('zh', upToPersona({ index: PERSONAS.indexOf('winter') }));
     await run;
     const cards = shown.find((d) => d.text === coreText('zh').guide.askPersona)!;
-    expect(cards.input?.kind === 'choices' && cards.input.options.map((o) => o.label)).toEqual(['经典泽']);
+    expect(cards.input?.kind === 'choices' && cards.input.options.map((o) => o.label)).toEqual(['泽宝']);
     expect(readFileSync(join(workspace, 'CONSTITUTION.md'), 'utf8')).toBe(readFileSync(personaFile('coo', 'zh'), 'utf8'));
     expect(dressed).toEqual([{ figure: 'jingdianze' }]);
     expect(posted).not.toContain('/api/session/reload-prefix');
