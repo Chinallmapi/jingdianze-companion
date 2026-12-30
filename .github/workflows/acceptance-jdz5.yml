@@ -1,0 +1,44 @@
+name: Windows release acceptance
+on:
+  push:
+    branches: [qa/windows-jdz5-20261230]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [recovery, upgrade]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify official release and matching tests
+        shell: pwsh
+        run: |
+          function Get-Package($url,$path,$digest) {
+            curl.exe --proto '=https' -fsSL --max-time 240 --retry 2 -o $path $url
+            if ($LASTEXITCODE -or (Get-FileHash $path).Hash -ne $digest) { throw "Invalid $path" }
+            Write-Host "Verified $path"
+          }
+          $base='https://github.com/Chinallmapi/jingdianze-companion/releases/download/zebao-windows-0.2.30-jdz.5'
+          Get-Package "$base/Zebao-Setup-0.2.30-jdz.5-x64.exe" new.exe e492e1692f9980b003f8ab16467f5920d880e6d5bd4d0c56f5e0842f8a5e2db6
+          Get-Package "$base/Zebao-0.2.30-jdz.5-Source.zip" source.zip 62b883aa03554b16b73f5a01e453ce1a8cb15d62ef059f65586ead01e825a1bf
+          tar -xf source.zip jingdianze-companion/tests/windows-installer.ps1 jingdianze-companion/tests/boot-installed-core.cjs jingdianze-companion/scripts/check-native.cjs jingdianze-companion/package.json
+          if ($LASTEXITCODE) { throw 'Cannot load acceptance suite' }
+          if ('${{ matrix.test }}' -eq 'upgrade') {
+            Get-Package 'https://aideskpet.com/zebao/jdz4/downloads/Zebao-Setup-0.2.30-jdz.4-x64.exe' old.exe 9fa640f0d5b8d81040e783752aff2afbe22c9e91db568b97d733c6eb39ff6366
+          }
+      - name: Repair, rollback, launch and uninstall
+        if: matrix.test == 'recovery'
+        working-directory: jingdianze-companion
+        shell: pwsh
+        run: ./tests/windows-installer.ps1 -Setup ../new.exe -Arch x64
+      - name: Upgrade jdz.4 to jdz.5 and retain data
+        if: matrix.test == 'upgrade'
+        shell: pwsh
+        working-directory: jingdianze-companion
+        run: ../.github/upgrade-fixture.ps1 -Setup ../new.exe -Arch x64
