@@ -80,7 +80,7 @@ try {
     }
     if ($clean) { Assert-Version '0.2.30-jdz.5' } else { Assert-Version '0.2.30-jdz.4' }
     New-Item -ItemType Directory -Force "$deployment\data" | Out-Null
-    Set-Content -LiteralPath "$deployment\data\session-main.jsonl" -Value '{"text":"泽宝验收"}'
+    Set-Content -LiteralPath "$deployment\data\session-main.jsonl" -Value '{"version":2,"item":{"type":"message","role":"user","content":[{"type":"input_text","text":"泽宝验收"}]},"context":{}}'
     Set-Content -LiteralPath "$deployment\data\qa-notes.json" -Value '{"note":"抹茶","skin":"gu"}'
     $files = @('config.json','deployment.json','data\session-main.jsonl','data\qa-notes.json')
     $before = foreach ($file in $files) { (Get-FileHash -LiteralPath (Join-Path $deployment $file)).Hash }
@@ -187,7 +187,7 @@ try {
     $app = Start-Process -FilePath $exe -PassThru
     try {
         Wait-For {
-            Test-Path -LiteralPath "$data\logs\core.log"
+            (Test-Path -LiteralPath "$data\logs\core.log") -and (Select-String -LiteralPath "$data\logs\core.log" -SimpleMatch "core/started" -Quiet)
         } 'The installed application did not start its Core.'
         Assert-Exit (Install -Manual) $true
         if (-not $app.HasExited) { throw 'The application did not exit for the manual upgrade.' }
