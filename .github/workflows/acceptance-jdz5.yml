@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [recovery, upgrade]
+        test: [recovery, upgrade, clean]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -37,8 +37,10 @@ jobs:
         working-directory: jingdianze-companion
         shell: pwsh
         run: ./tests/windows-installer.ps1 -Setup ../new.exe -Arch x64
-      - name: Upgrade jdz.4 to jdz.5 and retain data
-        if: matrix.test == 'upgrade'
+      - name: Clean install, overwrite and retain data
+        if: matrix.test != 'recovery'
+        env:
+          QA_CASE: ${{ matrix.test }}
         shell: pwsh
         working-directory: jingdianze-companion
         run: ../.github/upgrade-fixture.ps1 -Setup ../new.exe -Arch x64

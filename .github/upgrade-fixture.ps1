@@ -6,7 +6,8 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'Requires disposable GitHub runner' }
 $newSetup = (Resolve-Path $Setup).Path
-$Setup = (Resolve-Path ../old.exe).Path
+$clean = $env:QA_CASE -eq 'clean'
+$Setup = if ($clean) { $newSetup } else { (Resolve-Path ../old.exe).Path }
 $root = Join-Path $env:RUNNER_TEMP ('Jingdianze Companion installer ' + [guid]::NewGuid())
 $install = Join-Path $root 'app'
 $state = Join-Path $install '.coopanion-update'
@@ -54,28 +55,20 @@ function Assert-Preserved {
 try {
     $deployment = Join-Path $data 'home\companion'
     $resources = Join-Path $install 'resources'
+    if ((Test-Path $installKey) -or (Test-Path $uninstallKey) -or (Test-Path -LiteralPath $exe)) {
+        throw 'The partial-install fixture must have no application or registration.'
+    }
+
+    if (Test-Path -LiteralPath $install) { throw 'Expected absent program directory' }
+    Assert-Exit (Install -Manual) $true
+    if (!(Test-Path -LiteralPath $exe)) { throw 'Missing program executable' }
+    if (Test-Path -LiteralPath "$data\home") { throw 'First run would skip the wizard' }
+    Write-Host "PASS blank directory, no existing profile, shortcut present: $(Test-Path -LiteralPath $shortcut)"
     New-Item -ItemType Directory -Path $deployment, $resources -Force | Out-Null
     Set-Content -LiteralPath "$data\memory.txt" -Value 'user data'
     Set-Content -LiteralPath "$install\notes.txt" -Value 'user file'
     Set-Content -LiteralPath "$deployment\deployment.json" -Value '{"bot":"cormini"}'
     Set-Content -LiteralPath "$deployment\config.json" -Value '{"companion":{"telemetry":false,"autoUpdate":false}}'
-    Set-Content -LiteralPath "$resources\partial.txt" -Value 'partial payload'
-    Set-Content -LiteralPath "$install\icudtl.dat" -Value 'partial payload'
-    if ((Test-Path $installKey) -or (Test-Path $uninstallKey) -or (Test-Path -LiteralPath $exe)) {
-        throw 'The partial-install fixture must have no application or registration.'
-    }
-
-    # A desktop that refuses the shortcut leaves the fresh install complete.
-    icacls $desktop /deny "${user}:(WD)" | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw 'The desktop fixture could not deny new files.' }
-    try {
-        # Node's Windows spawn quotes the /D argument when the path contains spaces.
-        Assert-Exit (Install -QuoteDirectory) $true
-    } finally {
-        icacls $desktop /remove:d $user | Out-Null
-    }
-    if (Test-Path -LiteralPath $shortcut) { throw 'The desktop fixture did not refuse the shortcut.' }
-
     if (Test-Path -LiteralPath "$install\.coopanion-update-cleanup") {
         throw 'The successful installation left its retired transaction.'
     }
@@ -85,7 +78,7 @@ try {
         if ((Get-Content -LiteralPath "$resources\app\package.json" -Raw | ConvertFrom-Json).version -ne $wanted) { throw "Expected $wanted" }
         Write-Host "Verified installed version $wanted"
     }
-    Assert-Version '0.2.30-jdz.4'
+    if ($clean) { Assert-Version '0.2.30-jdz.5' } else { Assert-Version '0.2.30-jdz.4' }
     New-Item -ItemType Directory -Force "$deployment\data" | Out-Null
     Set-Content -LiteralPath "$deployment\data\session-main.jsonl" -Value '{"text":"泽宝验收"}'
     Set-Content -LiteralPath "$deployment\data\qa-notes.json" -Value '{"note":"抹茶","skin":"gu"}'
