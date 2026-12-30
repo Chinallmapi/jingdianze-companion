@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'Requires disposable GitHub runner' }
 $newSetup = (Resolve-Path $Setup).Path
-$clean = $env:QA_CASE -eq 'clean'
+$clean = $env:QA_CASE -in 'clean','first-run'
 $Setup = if ($clean) { $newSetup } else { (Resolve-Path ../old.exe).Path }
 $root = Join-Path $env:RUNNER_TEMP ('Jingdianze Companion installer ' + [guid]::NewGuid())
 $install = Join-Path $root 'app'
@@ -64,6 +64,22 @@ try {
     if (!(Test-Path -LiteralPath $exe)) { throw 'Missing program executable' }
     if (Test-Path -LiteralPath "$data\home") { throw 'First run would skip the wizard' }
     Write-Host "PASS blank directory, no existing profile, shortcut present: $(Test-Path -LiteralPath $shortcut)"
+    if ($env:QA_CASE -eq 'first-run') {
+        if ($env:CORTICO_COMPANION_DATA) { throw 'Unexpected data override' }
+        if ((Get-Content -LiteralPath "$resources\app\package.json" -Raw | ConvertFrom-Json).version -ne '0.2.30-jdz.7') { throw 'Wrong release' }
+        $app = Start-Process -FilePath $exe -PassThru
+        try {
+            Wait-For {
+                (Test-Path -LiteralPath "$data\logs\core.log") -and (Select-String -LiteralPath "$data\logs\core.log" -SimpleMatch "core/started" -Quiet)
+            } 'First launch blocked before Core startup'
+            if ($app.HasExited -or !(Test-Path -LiteralPath "$data\home")) { throw 'First launch failed' }
+            Write-Host 'PASS fresh installed launch reached core/started without user input'
+            Assert-Exit (Install -Manual) $true
+        } finally {
+            if (-not $app.HasExited) { Stop-Process -InputObject $app }
+        }
+        return
+    }
     New-Item -ItemType Directory -Path $deployment, $resources -Force | Out-Null
     Set-Content -LiteralPath "$data\memory.txt" -Value 'user data'
     Set-Content -LiteralPath "$install\notes.txt" -Value 'user file'
@@ -78,7 +94,7 @@ try {
         if ((Get-Content -LiteralPath "$resources\app\package.json" -Raw | ConvertFrom-Json).version -ne $wanted) { throw "Expected $wanted" }
         Write-Host "Verified installed version $wanted"
     }
-    if ($clean) { Assert-Version '0.2.30-jdz.6' } else { Assert-Version '0.2.30-jdz.5' }
+    if ($clean) { Assert-Version '0.2.30-jdz.7' } else { Assert-Version '0.2.30-jdz.6' }
     New-Item -ItemType Directory -Force "$deployment\data" | Out-Null
     Set-Content -LiteralPath "$deployment\data\session-main.jsonl" -Value '{"version":2,"item":{"type":"message","role":"user","content":[{"type":"input_text","text":"泽宝验收"}]},"context":{}}'
     Set-Content -LiteralPath "$deployment\data\qa-notes.json" -Value '{"note":"抹茶","skin":"gu"}'
@@ -86,7 +102,7 @@ try {
     $before = foreach ($file in $files) { (Get-FileHash -LiteralPath (Join-Path $deployment $file)).Hash }
     $Setup = $newSetup
     Assert-Exit (Install -Manual) $true
-    Assert-Version '0.2.30-jdz.6'
+    Assert-Version '0.2.30-jdz.7'
     Assert-Preserved
     $after = foreach ($file in $files) { (Get-FileHash -LiteralPath (Join-Path $deployment $file)).Hash }
     if (($before -join ',') -ne ($after -join ',')) { throw 'Changed data' }

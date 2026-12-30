@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [recovery, upgrade, clean]
+        test: [first-run, recovery, upgrade, clean]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -24,13 +24,13 @@ jobs:
             if ($LASTEXITCODE -or (Get-FileHash $path).Hash -ne $digest) { throw "Invalid $path" }
             Write-Host "Verified $path"
           }
-          $base='https://aideskpet.com/zebao/windows/0.2.30-jdz.5/qa-jdz6-bb2faa21'
-          Get-Package "$base/QA-4a040aa7.exe" new.exe 4a040aa77860974731ee3ec1fce161fd06b4633cbded6b713dc0cc39bae5aea6
-          Get-Package "$base/Zebao-0.2.30-jdz.6-Source.zip" source.zip 20d51e3ff9b663c0bc98b89e67af327fabb59510461e05703baa4c522beb7287
+          $base='https://aideskpet.com/zebao/windows/0.2.30-jdz.6/qa-jdz7-48e29ddc'
+          Get-Package "$base/Zebao.exe" new.exe 48e29ddc89e2e3b363a0260108332701e6f63c711fa844f032a6e40daf7d17dc
+          Get-Package "$base/Zebao-0.2.30-jdz.7-Source.zip" source.zip c356a95f64a36ae232fcc332b396c506c3c8cac1f71df70499be127ad2cffb75
           tar -xf source.zip jingdianze-companion/installer/program-files.nsh jingdianze-companion/tests/windows-installer.ps1 jingdianze-companion/tests/boot-installed-core.cjs jingdianze-companion/scripts/check-native.cjs jingdianze-companion/package.json
           if ($LASTEXITCODE) { throw 'Cannot load acceptance suite' }
           if ('${{ matrix.test }}' -eq 'upgrade') {
-            Get-Package 'https://aideskpet.com/zebao/windows/0.2.30-jdz.5/Zebao-Setup-0.2.30-jdz.5-x64.exe' old.exe e492e1692f9980b003f8ab16467f5920d880e6d5bd4d0c56f5e0842f8a5e2db6
+            Get-Package 'https://aideskpet.com/zebao/windows/0.2.30-jdz.6/Zebao-Setup-0.2.30-jdz.6-x64.exe' old.exe 4a040aa77860974731ee3ec1fce161fd06b4633cbded6b713dc0cc39bae5aea6
           }
       - name: Repair, rollback, launch and uninstall
         if: matrix.test == 'recovery'
