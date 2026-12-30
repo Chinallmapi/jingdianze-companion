@@ -13,9 +13,61 @@
 
 泽宝有点嘴硬，也有点心软。你说“今天又把咖啡洒了”，他可能先拿自己开个玩笑。你说“今天真的很累，先别给建议”，他会先听你讲。泽宝是虚拟角色，回复由 AI 生成，不能当作陈泽本人的发言。
 
-[安装与上手](#安装与上手) · [日常互动](#日常互动) · [记忆与提醒](#记忆与提醒) · [费用与隐私](#费用与隐私) · [更新与数据](#更新与数据) · [常见问题](#常见问题)
+[运行效果](#运行效果) · [效果预览](#效果预览) · [安装与上手](#安装与上手) · [日常互动](#日常互动) · [记忆与提醒](#记忆与提醒) · [费用与隐私](#费用与隐私) · [更新与数据](#更新与数据) · [常见问题](#常见问题)
+
+## 运行效果
+
+“泽宝，休息一下？” 松开说话键，看看他怎么接话。以下截图来自 Windows 客户端的桌宠预览和设置界面，对话与记忆卡使用演示数据。点击图片可放大。
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href=".github/zebao/preview/listen.png"><img src=".github/zebao/preview/listen.png" width="540" alt="按住说话 · 正在倾听"></a><br><sub>按住说话 · 正在倾听</sub></td>
+    <td align="center" width="50%"><a href=".github/zebao/preview/answer.png"><img src=".github/zebao/preview/answer.png" width="540" alt="松开发送 · 气泡回复"></a><br><sub>松开发送 · 气泡回复</sub></td>
+  </tr>
+</table>
+
+### 打开泽宝小屋
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href=".github/zebao/preview/home.png"><img src=".github/zebao/preview/home.png" width="540" alt="开始 · 连接模型"></a><br><sub>开始 · 连接模型</sub></td>
+    <td align="center" width="50%"><a href=".github/zebao/preview/dress.png"><img src=".github/zebao/preview/dress.png" width="540" alt="装扮 · 试穿衣柜里的 11 套衣服"></a><br><sub>装扮 · 试穿衣柜里的 11 套衣服</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href=".github/zebao/preview/cards.png"><img src=".github/zebao/preview/cards.png" width="540" alt="陪伴与记忆 · 设置频率、管理卡片"></a><br><sub>陪伴与记忆 · 设置频率、管理卡片</sub></td>
+    <td align="center" width="50%"><a href=".github/zebao/preview/voice.png"><img src=".github/zebao/preview/voice.png" width="540" alt="语音输入 · 选择麦克风和说话键"></a><br><sub>语音输入 · 选择麦克风和说话键</sub></td>
+  </tr>
+</table>
+
+## 效果预览
+
+每套装扮挑了一个招牌动作。看到最后，泽宝也该打个盹了。[去官网试穿，看看他开心时的样子 →](https://aideskpet.com/#closet)
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href=".github/zebao/preview/jingdianze.webp"><img src=".github/zebao/preview/jingdianze.webp" width="216" alt="推眼镜"></a><br><sub>推眼镜</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/chushi.webp"><img src=".github/zebao/preview/chushi.webp" width="216" alt="颠锅"></a><br><sub>颠锅</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/baoan.webp"><img src=".github/zebao/preview/baoan.webp" width="216" alt="敬礼"></a><br><sub>敬礼</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/gu.webp"><img src=".github/zebao/preview/gu.webp" width="216" alt="御剑飞行"></a><br><sub>御剑飞行</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href=".github/zebao/preview/xiao.webp"><img src=".github/zebao/preview/xiao.webp" width="216" alt="揉眼睛"></a><br><sub>揉眼睛</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/xiaochou.webp"><img src=".github/zebao/preview/xiaochou.webp" width="216" alt="杂耍"></a><br><sub>杂耍</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/youcai.webp"><img src=".github/zebao/preview/youcai.webp" width="216" alt="整理领带"></a><br><sub>整理领带</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/liuhai.webp"><img src=".github/zebao/preview/liuhai.webp" width="216" alt="风吹刘海"></a><br><sub>风吹刘海</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href=".github/zebao/preview/chenmei.webp"><img src=".github/zebao/preview/chenmei.webp" width="216" alt="照镜子"></a><br><sub>照镜子</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/chang.webp"><img src=".github/zebao/preview/chang.webp" width="216" alt="弹跳"></a><br><sub>弹跳</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/yurong.webp"><img src=".github/zebao/preview/yurong.webp" width="216" alt="搓手取暖"></a><br><sub>搓手取暖</sub></td>
+    <td align="center" width="25%"><a href=".github/zebao/preview/sleep.webp"><img src=".github/zebao/preview/sleep.webp" width="216" alt="打瞌睡"></a><br><sub>打瞌睡</sub></td>
+  </tr>
+</table>
 
 ## 今天，谁陪你上班？
+
+<details>
+<summary>展开对比 11 套装扮</summary>
 
 <p align="center">
   <img src=".github/zebao/chushi.webp" width="17%" alt="厨师泽">
@@ -24,6 +76,17 @@
   <img src=".github/zebao/gu.webp" width="17%" alt="古泽">
   <img src=".github/zebao/yurong.webp" width="17%" alt="羽绒泽">
 </p>
+
+<p align="center">
+  <img src=".github/zebao/xiao.webp" width="15%" alt="小泽">
+  <img src=".github/zebao/xiaochou.webp" width="15%" alt="小丑泽">
+  <img src=".github/zebao/youcai.webp" width="15%" alt="泽有才">
+  <img src=".github/zebao/liuhai.webp" width="15%" alt="刘海泽">
+  <img src=".github/zebao/chenmei.webp" width="15%" alt="陈美泽">
+  <img src=".github/zebao/chang.webp" width="15%" alt="肠泽">
+</p>
+
+</details>
 
 衣柜里有 **11 套装扮**。换一套衣服，动作和说话的味道也会跟着变。你们聊过的事、一起存下的记忆卡，还是跟着同一个泽宝。
 
@@ -34,15 +97,6 @@
 | 经典泽 | 推眼镜、插兜、歪嘴笑 | “今天夸你一句，别飘啊。” |
 | 古泽 | 御剑、打坐，偶尔来句武侠腔 | “大侠，我这周的周报还有救吗？” |
 | 羽绒泽 | 搓手取暖、缩脖子、拉拉链 | “外面好冷，给我一个出门的理由。” |
-
-<p align="center">
-  <img src=".github/zebao/xiao.webp" width="15%" alt="小泽">
-  <img src=".github/zebao/xiaochou.webp" width="15%" alt="小丑泽">
-  <img src=".github/zebao/youcai.webp" width="15%" alt="泽有才">
-  <img src=".github/zebao/liuhai.webp" width="15%" alt="刘海泽">
-  <img src=".github/zebao/chenmei.webp" width="15%" alt="陈美泽">
-  <img src=".github/zebao/chang.webp" width="15%" alt="肠泽">
-</p>
 
 还有爱偷吃零食的**小泽**、玩杂耍的**小丑泽**、一本正经的**泽有才**、怕风吹的**刘海泽**、爱照镜子的**陈美泽**，以及冷幽默的**肠泽**。
 
