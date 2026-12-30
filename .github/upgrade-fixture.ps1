@@ -78,7 +78,7 @@ try {
         if ((Get-Content -LiteralPath "$resources\app\package.json" -Raw | ConvertFrom-Json).version -ne $wanted) { throw "Expected $wanted" }
         Write-Host "Verified installed version $wanted"
     }
-    if ($clean) { Assert-Version '0.2.30-jdz.5' } else { Assert-Version '0.2.30-jdz.4' }
+    if ($clean) { Assert-Version '0.2.30-jdz.6' } else { Assert-Version '0.2.30-jdz.5' }
     New-Item -ItemType Directory -Force "$deployment\data" | Out-Null
     Set-Content -LiteralPath "$deployment\data\session-main.jsonl" -Value '{"version":2,"item":{"type":"message","role":"user","content":[{"type":"input_text","text":"泽宝验收"}]},"context":{}}'
     Set-Content -LiteralPath "$deployment\data\qa-notes.json" -Value '{"note":"抹茶","skin":"gu"}'
@@ -86,7 +86,7 @@ try {
     $before = foreach ($file in $files) { (Get-FileHash -LiteralPath (Join-Path $deployment $file)).Hash }
     $Setup = $newSetup
     Assert-Exit (Install -Manual) $true
-    Assert-Version '0.2.30-jdz.5'
+    Assert-Version '0.2.30-jdz.6'
     Assert-Preserved
     $after = foreach ($file in $files) { (Get-FileHash -LiteralPath (Join-Path $deployment $file)).Hash }
     if (($before -join ',') -ne ($after -join ',')) { throw 'Changed data' }
