@@ -105,7 +105,7 @@ The website lets you preview the animations. To wear an outfit on your desktop, 
 ## Installation
 
 1. Download the **Windows x64** installer from the [website](https://aideskpet.com/) or choose **`Zebao.exe`** under **Assets** in the [latest release](https://github.com/ZebaoHouse/Zebao/releases/latest). The matching source is **`Zebao-<version>-Source.zip`**.
-2. Choose an installation folder. New users can start fresh and pick an outfit. If you already have conversations to keep, read [Updates and data](#updates-and-data) first.
+2. Choose an installation folder. New users go straight to setup and can pick an outfit. If you already have conversations to keep, read [Updates and data](#updates-and-data) first.
 3. Connect a model in setup. For DeepSeek, enter your own API key in the provider settings and test the connection. Keep keys out of chat.
 4. Open chat and send your first message.
 
@@ -154,7 +154,7 @@ Typing needs no microphone access. Keep passwords, API keys and sensitive person
 Zebao checks for updates after startup. You can also check from the system tray. When prompted, download the update in your browser or choose Later. [Release history](https://github.com/ZebaoHouse/Zebao/releases)
 
 - **Installed copy** — Back up your data, exit from the tray and reinstall in the same folder. Check your conversations and cards after restarting.
-- **Early preview** — Quit the preview and select the folder containing `Preview-Windows.cmd` during first launch. Keep that folder until you verify the import.
+- **Early preview** — Keep your preview folder. Starting with jdz.7, setup no longer prompts for preview data or imports it automatically.
 - **Uninstall** — Use Windows Settings → Apps. Older installations may appear as `Jingdianze Companion`. Back up your data first and retain it if you plan to return.
 
 ## FAQ
