@@ -25,7 +25,7 @@ jobs:
             Write-Host "Verified $path"
           }
           $base='https://aideskpet.com/zebao/windows/0.2.30-jdz.5/qa-jdz6-bb2faa21'
-          Get-Package "$base/Zebao.exe" new.exe bb2faa2114c00eeb7bef1a330646c000aa9af69e58f25d5ca1bb6c7e4d02e0ab
+          Get-Package "$base/QA-4a040aa7.exe" new.exe 4a040aa77860974731ee3ec1fce161fd06b4633cbded6b713dc0cc39bae5aea6
           Get-Package "$base/Zebao-0.2.30-jdz.6-Source.zip" source.zip 20d51e3ff9b663c0bc98b89e67af327fabb59510461e05703baa4c522beb7287
           tar -xf source.zip jingdianze-companion/installer/program-files.nsh jingdianze-companion/tests/windows-installer.ps1 jingdianze-companion/tests/boot-installed-core.cjs jingdianze-companion/scripts/check-native.cjs jingdianze-companion/package.json
           if ($LASTEXITCODE) { throw 'Cannot load acceptance suite' }
