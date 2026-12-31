@@ -26,7 +26,7 @@ jobs:
           }
           $base='https://aideskpet.com/zebao/windows/0.2.30-jdz.7/qa-jdz8-8b8ee538'
           Get-Package "$base/Zebao.exe" new.exe 8b8ee5385c20f2cc9a6cf02039e80fb1a662f05a12c4a92a4b2e634ea86542f4
-          Get-Package "$base/Zebao-0.2.30-jdz.8-Source.zip" source.zip 2224931a5c6daa9171e16c1c700b455ab0e75ff1810e3e2f63f166e36d9db43d
+          Get-Package "$base/Source-test.zip" source.zip baa6afefd0a7d999ca2a0512da44929fe93a2e92392244c5561647fb1e5c31a4
           tar -xf source.zip jingdianze-companion/installer/program-files.nsh jingdianze-companion/tests/windows-installer.ps1 jingdianze-companion/tests/boot-installed-core.cjs jingdianze-companion/scripts/check-native.cjs jingdianze-companion/package.json
           if ($LASTEXITCODE) { throw 'Cannot load acceptance suite' }
       - name: Repair, rollback, launch and uninstall
