@@ -1,4 +1,4 @@
-# Exercises the packaged NSIS installer in an isolated Windows runner.
+﻿# Exercises the packaged NSIS installer in an isolated Windows runner.
 param(
     [Parameter(Mandatory)][string]$Setup,
     [Parameter(Mandatory)][ValidateSet('x64', 'arm64')][string]$Arch
@@ -8,18 +8,18 @@ if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'Requires disposable Gi
 $newSetup = (Resolve-Path $Setup).Path
 $clean = $env:QA_CASE -in 'clean','first-run'
 $Setup = if ($clean) { $newSetup } else { (Resolve-Path ../old.exe).Path }
-$root = Join-Path $env:RUNNER_TEMP ('Jingdianze Companion installer ' + [guid]::NewGuid())
+$root = Join-Path $env:RUNNER_TEMP ('泽宝 installer ' + [guid]::NewGuid())
 $install = Join-Path $root 'app'
 $state = Join-Path $install '.coopanion-update'
-$exe = Join-Path $install 'Jingdianze Companion.exe'
+$exe = Join-Path $install '泽宝.exe'
 $data = Join-Path $install 'data'
 $notice = Join-Path $data 'logs\last-update-error.txt'
-$uninstaller = Join-Path $install 'Uninstall Jingdianze Companion.exe'
+$uninstaller = Join-Path $install 'Uninstall 泽宝.exe'
 $installId = 'a6f5692c-0065-5890-98e0-01f6b54e0744'
 $installKey = "HKCU:\Software\$installId"
 $uninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$installId"
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
-$shortcut = Join-Path $desktop 'Jingdianze Companion.lnk'
+$shortcut = Join-Path $desktop '泽宝.lnk'
 $user = '*' + [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 
 function Install([switch]$QuoteDirectory, [switch]$Manual) {
@@ -63,10 +63,15 @@ try {
     Assert-Exit (Install -Manual) $true
     if (!(Test-Path -LiteralPath $exe)) { throw 'Missing program executable' }
     if (Test-Path -LiteralPath "$data\home") { throw 'First run would skip the wizard' }
+    if (!(Test-Path -LiteralPath $shortcut)) { throw 'Missing 泽宝.lnk' }
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+    if ($link.TargetPath -ne $exe) { throw 'Shortcut target mismatch' }
+    if ((Get-ItemProperty $uninstallKey).DisplayName -ne '泽宝') { throw 'Wrong display name' }
+    Write-Host "Verified 泽宝.lnk -> 泽宝.exe and uninstall display name"
     Write-Host "PASS blank directory, no existing profile, shortcut present: $(Test-Path -LiteralPath $shortcut)"
     if ($env:QA_CASE -eq 'first-run') {
         if ($env:CORTICO_COMPANION_DATA) { throw 'Unexpected data override' }
-        if ((Get-Content -LiteralPath "$resources\app\package.json" -Raw | ConvertFrom-Json).version -ne '0.2.30-jdz.7') { throw 'Wrong release' }
+        if ((Get-Content -LiteralPath "$resources\app\package.json" -Raw | ConvertFrom-Json).version -ne '0.2.30-jdz.8') { throw 'Wrong release' }
         $app = Start-Process -FilePath $exe -PassThru
         try {
             Wait-For {
@@ -94,15 +99,15 @@ try {
         if ((Get-Content -LiteralPath "$resources\app\package.json" -Raw | ConvertFrom-Json).version -ne $wanted) { throw "Expected $wanted" }
         Write-Host "Verified installed version $wanted"
     }
-    if ($clean) { Assert-Version '0.2.30-jdz.7' } else { Assert-Version '0.2.30-jdz.6' }
+    if ($clean) { Assert-Version '0.2.30-jdz.8' } else { Assert-Version '0.2.30-jdz.6' }
     New-Item -ItemType Directory -Force "$deployment\data" | Out-Null
-    Set-Content -LiteralPath "$deployment\data\session-main.jsonl" -Value '{"version":2,"item":{"type":"message","role":"user","content":[{"type":"input_text","text":"泽宝验收"}]},"context":{}}'
-    Set-Content -LiteralPath "$deployment\data\qa-notes.json" -Value '{"note":"抹茶","skin":"gu"}'
+    Set-Content -LiteralPath "$deployment\data\session-main.jsonl" -Value '{"version":2,"item":{"type":"message","role":"user","content":[{"type":"input_text","text":"娉藉疂楠屾敹"}]},"context":{}}'
+    Set-Content -LiteralPath "$deployment\data\qa-notes.json" -Value '{"note":"鎶硅尪","skin":"gu"}'
     $files = @('config.json','deployment.json','data\session-main.jsonl','data\qa-notes.json')
     $before = foreach ($file in $files) { (Get-FileHash -LiteralPath (Join-Path $deployment $file)).Hash }
     $Setup = $newSetup
     Assert-Exit (Install -Manual) $true
-    Assert-Version '0.2.30-jdz.7'
+    Assert-Version '0.2.30-jdz.8'
     Assert-Preserved
     $after = foreach ($file in $files) { (Get-FileHash -LiteralPath (Join-Path $deployment $file)).Hash }
     if (($before -join ',') -ne ($after -join ',')) { throw 'Changed data' }
@@ -178,7 +183,7 @@ try {
         if (-not (Test-Path -LiteralPath "$state\restore")) {
             throw 'The installer did not finish moving the partial new version out of the way.'
         }
-        if ((Get-FileHash -LiteralPath "$old\Jingdianze Companion.exe").Hash -ne $exeHash) {
+        if ((Get-FileHash -LiteralPath "$old\泽宝.exe").Hash -ne $exeHash) {
             throw 'The interrupted recovery changed the executable in the backup.'
         }
         if ((Get-Content -LiteralPath "$data\logs\installer.log" -Tail 1) -notmatch 'stage=recover interrupted installation file=icudtl.dat result=recovery pending move=\.coopanion-update\\old\\icudtl.dat error=32$') {
