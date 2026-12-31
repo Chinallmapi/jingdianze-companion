@@ -65,14 +65,18 @@ try {
     if (Test-Path -LiteralPath "$data\home") { throw 'First run would skip the wizard' }
     if (!(Test-Path -LiteralPath $shortcut)) { throw 'Missing 泽宝.lnk' }
     $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
-    if ($link.TargetPath -ne $exe) { throw 'Shortcut target mismatch' }
+    $target = (New-Object -ComObject Shell.Application).NameSpace($desktop).ParseName('泽宝.lnk').ExtendedProperty('System.Link.TargetParsingPath')
+    Write-Host "Explorer target [$target] WScript [$($link.TargetPath)] expected [$exe] display [$((Get-ItemProperty $uninstallKey).DisplayName)]"
+    if ($target -ne $exe) { throw 'Shortcut target mismatch' }
     if ((Get-ItemProperty $uninstallKey).DisplayName -ne '泽宝') { throw 'Wrong display name' }
     Write-Host "Verified 泽宝.lnk -> 泽宝.exe and uninstall display name"
     Write-Host "PASS blank directory, no existing profile, shortcut present: $(Test-Path -LiteralPath $shortcut)"
     if ($env:QA_CASE -eq 'first-run') {
         if ($env:CORTICO_COMPANION_DATA) { throw 'Unexpected data override' }
         if ((Get-Content -LiteralPath "$resources\app\package.json" -Raw | ConvertFrom-Json).version -ne '0.2.30-jdz.8') { throw 'Wrong release' }
-        $app = Start-Process -FilePath $exe -PassThru
+        Start-Process -FilePath $shortcut
+        Wait-For { Get-Process -Name '泽宝' -ErrorAction SilentlyContinue | Where-Object Path -eq $exe } 'Desktop shortcut failed to launch'
+        $app = Get-Process -Name '泽宝' | Where-Object Path -eq $exe | Sort-Object StartTime | Select-Object -First 1
         try {
             Wait-For {
                 (Test-Path -LiteralPath "$data\logs\core.log") -and (Select-String -LiteralPath "$data\logs\core.log" -SimpleMatch "core/started" -Quiet)
@@ -205,7 +209,9 @@ try {
         throw 'The previous install is missing its uninstall registration.'
     }
     Copy-Item -LiteralPath "$env:SystemRoot\System32\where.exe" -Destination $uninstaller -Force
-    $app = Start-Process -FilePath $exe -PassThru
+    Start-Process -FilePath $shortcut
+        Wait-For { Get-Process -Name '泽宝' -ErrorAction SilentlyContinue | Where-Object Path -eq $exe } 'Desktop shortcut failed to launch'
+        $app = Get-Process -Name '泽宝' | Where-Object Path -eq $exe | Sort-Object StartTime | Select-Object -First 1
     try {
         Wait-For {
             (Test-Path -LiteralPath "$data\logs\core.log") -and (Select-String -LiteralPath "$data\logs\core.log" -SimpleMatch "core/started" -Quiet)
